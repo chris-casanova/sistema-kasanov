@@ -1,5 +1,10 @@
-# Respaldos personales descargados desde Ajustes
+# Respaldos personales descargados desde la app (contienen tus datos)
 *respaldo*.json
+kasanov-*.json
+
+# Dependencias de las pruebas
+node_modules/
+package-lock.json
 
 # Sistema
 .DS_Store

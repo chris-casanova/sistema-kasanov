@@ -1,0 +1,106 @@
+/* Sistema KASANOV · estilos de la pieza Rumbo (P16, v59 a v61) · archivo propio desde M3.1a (v70). Prefijo rm- (más .rkc-rel y .rm-cer de la ceremonia de capítulo, que reutiliza las clases de la ceremonia de rango). */
+/* P16 · Rumbo (v59) */
+.rm-head .rm-hrow{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.rm-port{width:72px;height:72px;flex:none;image-rendering:pixelated;border:1px solid rgba(198,156,255,.5);border-radius:6px;background:#1A1F52;display:block}
+.rm-lead{color:#C69CFF;border-color:rgba(198,156,255,.45);background:rgba(198,156,255,.1)}
+.rm-line{margin:0;font-size:1.02rem;overflow-wrap:anywhere}
+.rm-pw{font-size:.84rem}
+.chip.rm-p-mov{color:#7EE0A1;border-color:rgba(126,224,161,.5)}
+.chip.rm-p-estancado{color:var(--amber);border-color:rgba(255,163,107,.6);background:var(--amber-soft)}
+.chip.rm-p-deriva{color:var(--bad);border-color:rgba(255,122,144,.6);background:var(--bad-soft)}
+.chip.rm-s-main{color:var(--gold);border-color:rgba(184,134,46,.7);background:var(--accent-soft)}
+.chip.rm-s-par{color:var(--c1);border-color:rgba(90,209,232,.45)}
+.chip.rm-s-pause{color:var(--amber);border-color:rgba(255,163,107,.45)}
+.chip.rm-s-drop{color:var(--bad);border-color:rgba(255,122,144,.45)}
+.chip.rm-s-done{color:#7EE0A1;border-color:rgba(126,224,161,.5)}
+.chip.rm-by{color:#C69CFF;border-color:rgba(198,156,255,.4);font-size:.68rem;padding:1px 6px}
+.rm-main{border-color:rgba(255,226,168,.5);box-shadow:0 0 0 1px rgba(255,226,168,.14),0 16px 36px -20px #000}
+.rm-title{margin:0;overflow-wrap:anywhere}
+.rm-h{margin:0;font-size:1rem}
+.rm-route{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.rm-st{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:5px;min-width:0;flex-wrap:wrap;border-left:2px solid var(--line)}
+.rm-st.cur{background:rgba(255,226,168,.08);border-left-color:var(--gold)}
+.rm-st.done{border-left-color:rgba(255,226,168,.5)}
+.rm-st.done .rm-stt{color:var(--muted);text-decoration:line-through}
+.rm-star{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.35rem;line-height:1;padding:2px 4px;min-width:36px;min-height:36px;border-radius:4px}
+.rm-st.cur .rm-star{color:var(--gold)}
+.rm-st.done .rm-star{color:var(--gold);text-shadow:0 0 10px rgba(255,226,168,.7)}
+.rm-star:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.rm-stt{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.rm-ctl{display:flex;gap:2px;flex:none}
+.rm-ctl .btn{padding:2px 8px;min-height:30px}
+@keyframes rmpop{0%{transform:scale(1)}40%{transform:scale(1.9) rotate(18deg);text-shadow:0 0 22px #FFE2A8}100%{transform:scale(1)}}
+.rm-st.pop .rm-star{animation:rmpop .8s ease-out}
+@media (prefers-reduced-motion:reduce){.rm-st.pop .rm-star{animation:none}}
+.rm-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rm-add input[type=text]{flex:1 1 180px;min-width:0}
+.rm-sedit{display:flex;gap:6px;flex:1 1 180px;min-width:0}
+.rm-sedit input{flex:1;min-width:0}
+.rm-prop{border:1px dashed rgba(198,156,255,.5);border-radius:5px;padding:10px;display:grid;gap:8px;background:rgba(198,156,255,.06)}
+.rm-prop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rm-prop label{display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
+.rm-ask{display:grid;gap:8px;border:1px solid rgba(255,122,144,.4);border-radius:5px;padding:10px}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.rm-card{padding:12px;gap:8px}
+.rm-t{font-weight:600;overflow-wrap:anywhere}
+.rm-o{font-size:.82rem;overflow-wrap:anywhere}
+.rm-card details summary,.rm-fold summary{cursor:pointer;font-size:.86rem;color:var(--muted)}
+.rm-empty{border-style:dashed}
+/* P16 · Rumbo · entrega 2 (v61): Umbral, meta y campaña */
+.rm-goal{margin-top:2px}
+.rm-goalf{border:1px solid rgba(255,226,168,.4);border-radius:5px;padding:12px;background:rgba(255,226,168,.04)}
+.rm-goalf textarea{min-height:76px}
+.chip.rm-v{font-weight:700}
+.chip.rm-v-al{color:#7EE0A1;border-color:rgba(126,224,161,.55);background:rgba(126,224,161,.08)}
+.chip.rm-v-di{color:var(--amber);border-color:rgba(255,163,107,.6);background:var(--amber-soft)}
+.chip.rm-v-de{color:var(--bad);border-color:rgba(255,122,144,.6);background:var(--bad-soft)}
+.chip.rm-capc{color:var(--c1);border-color:rgba(90,209,232,.4)}
+.rm-um{border:1px solid rgba(198,156,255,.5);border-radius:5px;padding:12px;background:rgba(198,156,255,.06);gap:10px;min-width:0}
+.rm-um:focus{outline:none}.rm-um:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rm-um-dyn{display:grid;gap:10px;min-width:0}
+.rm-umtop{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.rm-umtop .chip{flex:none}
+.rm-sum{overflow-wrap:anywhere;min-width:0}
+.rm-why{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rm-why li{font-size:.88rem;overflow-wrap:anywhere;padding-left:10px;border-left:2px solid var(--line)}
+.rm-why b{display:block;color:var(--muted);font-weight:600;font-size:.76rem;letter-spacing:.02em}
+.rm-jano{border:1px dashed rgba(198,156,255,.5);border-radius:5px;padding:8px 10px;display:grid;gap:4px;min-width:0}
+.rm-jano p{margin:0;overflow-wrap:anywhere}
+.rm-jwait{margin:0}
+.rm-hf{color:var(--amber)}
+.rm-meta{align-items:flex-end;gap:8px 14px}
+.rm-meta .field{margin:0}
+.rm-hrsf{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+.rm-hrsf .field.sm{flex:0 1 150px}
+.rm-cap{flex:1 1 200px}
+.rm-cap select{padding:6px 8px;font-size:.88rem;min-width:0}
+.rm-camp>summary,.rm-dec>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+.rm-camp[open]>summary,.rm-dec[open]>summary{margin-bottom:10px}
+.rm-ch{border:1px solid var(--line);border-radius:5px;padding:10px;display:grid;gap:8px;min-width:0}
+.rm-ch.done{border-color:rgba(255,226,168,.4);background:rgba(255,226,168,.04)}
+.rm-chn{overflow-wrap:anywhere;min-width:0}
+.rm-bar{height:8px;border-radius:4px;background:rgba(5,8,28,.8);border:1px solid var(--line);overflow:hidden}
+.rm-bar>i{display:block;height:100%;background:linear-gradient(90deg,#FFC15A,#FFE9A6);transition:width .4s}
+.rm-chms{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rm-chms li{display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
+.rm-chmt{min-width:0;overflow-wrap:anywhere;flex:1 1 140px}
+.rm-ncf{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.rm-ncf .field.grow{min-width:0}
+.rm-relics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:760px}
+@media (max-width:560px){.rm-relics{grid-template-columns:repeat(3,minmax(0,1fr))}}   /* 2 filas de 6 (o 4 de 3): sin reliquia huérfana */
+.rm-relic{display:grid;justify-items:center;align-content:start;gap:2px;padding:8px 4px;border:1px dashed var(--line);border-radius:5px;color:var(--muted);text-align:center;min-width:0;opacity:.7}
+.rm-relic.own{border:1px solid color-mix(in srgb,var(--rk) 60%,var(--line));color:var(--rk);opacity:1;background:color-mix(in srgb,var(--rk) 8%,transparent)}
+.rm-relic .rm-ri{width:38px;height:38px;display:block}
+.rm-relic .rm-ri svg{width:100%;height:100%;display:block}
+.rm-relic b{font-size:.78rem;overflow-wrap:anywhere}
+.rm-relic small{font-size:.7rem;color:var(--muted);overflow-wrap:anywhere}
+.rm-decs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rm-dh{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:4px;min-width:0}
+.rm-dht{overflow-wrap:anywhere;min-width:0;flex:1 1 200px}
+.rm-dhd{font-size:.78rem}
+.rm-dh summary{cursor:pointer;font-size:.82rem;color:var(--muted)}
+/* ceremonia de capítulo: reutiliza las clases de la ceremonia de rango y cambia el avatar por la reliquia */
+.rkc-rel{display:grid;place-items:center;width:clamp(120px,30vmin,190px);height:clamp(120px,30vmin,190px);color:var(--rk);filter:brightness(0);animation:rkLit 2.4s .6s cubic-bezier(.4,0,.3,1) forwards}
+.rkc-rel svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px var(--rk))}
+.rm-cer .rkc-cn{font-size:clamp(1.3rem,6vw,2.2rem);letter-spacing:.08em;overflow-wrap:anywhere;max-width:100%}   /* con .rm-cer para ganarle a .rkc-name sin importar el orden */
+@media (prefers-reduced-motion:reduce){.rkc-rel{filter:none;animation:none}.rm-cer .rkc-cn{opacity:1;animation:none}.rm-bar>i{transition:none}}

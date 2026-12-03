@@ -1,0 +1,16 @@
+{
+  "name": "sistema-kasanov",
+  "version": "72.0.0",
+  "private": true,
+  "description": "Personal command center with a squad of AI agents (Claude). Single-page app, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "screenshots": "node tests/smoke.mjs --shots docs/screenshots",
+    "stats": "sh tools/stats.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  },
+  "license": "MIT"
+}

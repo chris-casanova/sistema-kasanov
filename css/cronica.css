@@ -1,0 +1,51 @@
+/* Sistema KASANOV · estilos de la pieza Crónica (M3.1b, v72) · prefijo cr-. La pantalla de estadísticas del Perfil y la tarjeta «Registro de eventos» de Diagnóstico. */
+.cr{gap:14px;min-width:0}
+.cr-sec{display:grid;gap:8px;min-width:0}
+.cr-sec h4{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cr-g{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;font-size:.86rem;line-height:1;color:var(--c,#fff);border:1px solid color-mix(in srgb,var(--c,#fff) 55%,transparent);background:color-mix(in srgb,var(--c,#fff) 12%,transparent)}
+/* Hoy: línea de tiempo */
+.cr-tl{list-style:none;margin:0;padding:0 0 0 2px;display:grid;gap:0;position:relative}
+.cr-tl li{display:grid;grid-template-columns:44px 24px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;position:relative}
+.cr-tl li::before{content:"";position:absolute;left:65px;top:-2px;bottom:-2px;width:1px;background:var(--line);z-index:0}
+.cr-tl li:first-child::before{top:50%}.cr-tl li:last-child::before{bottom:50%}.cr-tl li:only-child::before{display:none}
+.cr-tl .cr-g{position:relative;z-index:1;background:#141a3f}
+.cr-tl time{font-family:var(--f-mono,monospace);font-size:.8rem;color:var(--muted)}
+.cr-f{font-size:.92rem;overflow-wrap:anywhere;min-width:0}
+.cr-vacio,.cr-no{padding:8px 10px;border:1px dashed var(--line2);border-radius:6px}
+.cr-vacio-g{padding:12px;border:1px dashed var(--line2);border-radius:6px}.cr-vacio-g p{margin:0 0 4px}
+/* Semana: columnas por día */
+.cr-dias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end}
+.cr-dias li{display:grid;justify-items:center;gap:3px;min-width:0}
+.cr-col{display:flex;align-items:flex-end;width:100%;max-width:34px;height:64px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}
+.cr-col i{display:block;width:100%;background:linear-gradient(180deg,#C69CFF,#5AD1E8);border-radius:4px 4px 0 0}
+.cr-dias b{font-size:.78rem}.cr-dias small{font-size:.7rem;color:var(--muted)}
+.cr-dias .cr-hoy small{color:var(--gold,#FFB547);font-weight:600}
+.cr-dias .cr-sin .cr-col{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 4px,transparent 4px 8px)}
+/* Semana: barras por terreno */
+.cr-ter{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cr-tr{display:grid;grid-template-columns:24px minmax(0,9.5rem) minmax(0,1fr) 2.6rem;gap:10px;align-items:center;min-width:0}
+.cr-n{display:grid;font-size:.9rem;min-width:0}.cr-n small{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.cr-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;min-width:0}
+.cr-bar i{display:block;height:100%;background:var(--c,#5AD1E8);border-radius:4px}
+.cr-tr b{text-align:right;font-size:.86rem}
+.cr-cero{opacity:.55}.cr-cero .cr-n small{color:var(--amber,#FFA36B)}
+/* Récords */
+.cr-rec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cr-rec li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;min-width:0}
+.cr-ri{grid-row:span 3;font-size:1.1rem;color:var(--gold,#FFB547);line-height:1.4}
+.cr-rl{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cr-rv{font-size:1.02rem;overflow-wrap:anywhere}
+.cr-rec small{font-size:.74rem;color:var(--muted);overflow-wrap:anywhere}
+/* Diagnóstico */
+.cr-dgw{overflow-x:auto;max-width:100%}
+.cr-dg{width:100%;border-collapse:collapse;font-size:.84rem}
+.cr-dg th,.cr-dg td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.cr-dg td.num,.cr-dg th:not(:first-child){text-align:right}
+.cr-dg tr.cr-hoy td{color:var(--gold,#FFB547)}
+@media (max-width:480px){
+  .cr-tr{grid-template-columns:24px minmax(0,1fr) 2.4rem;row-gap:4px}
+  .cr-tr .cr-bar{grid-column:2/-1;grid-row:2}
+  .cr-tl li{grid-template-columns:40px 24px minmax(0,1fr);gap:8px}.cr-tl li::before{left:59px}
+}
+@media (prefers-reduced-motion:no-preference){.cr-col i,.cr-bar i{transition:height .3s ease,width .3s ease}}

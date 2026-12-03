@@ -1,31 +1,36 @@
 /*
- * Sistema KASANOV · capa de ejecución independiente
+ * Sistema KASANOV · plataforma local (runtime.js)
  *
- * La app nació como un artifact de claude.ai, que le da a la página tres capacidades:
- * una base de datos, llamadas a Claude y conectores. Este archivo las reemplaza para que
- * funcione en cualquier navegador:
- *   - db:     base de datos local (localStorage) con la misma API tipo Firestore que usa la app
- *   - sample: llamadas a Claude con tu propia API key de Anthropic, directo desde el navegador
- *   - mcp:    no disponible fuera de claude.ai (la app lo detecta y lo oculta)
+ * La app nació como un artifact de claude.ai, que le da a la página sus capacidades con window.claude.use(nombre):
+ * una base de datos, llamadas a Claude, descargas y conectores. Desde la v63 SOLO js/adaptadores.js llama a
+ * window.claude.use; este archivo es la plataforma que ese enchufe encuentra cuando la página corre fuera de Claude:
  *
- * Para sincronizar entre dispositivos puedes reemplazar `db` por Firebase o Supabase
- * implementando la misma interfaz: doc(path).get/set/update/delete/onSnapshot y
- * collection(path).where/orderBy/limit/get/onSnapshot.
+ *   - db:        base de datos local (localStorage) con la misma API tipo Firestore que usa la app
+ *   - sample:    Claude real con tu propia API key de Anthropic, o un Claude SIMULADO (modo demo) si no hay key
+ *   - downloads: guardar archivos (respaldo, .ics) con una descarga normal del navegador
+ *   - user:      un único dueño local
+ *   - mcp:       no existe fuera de claude.ai (la app lo detecta y oculta lo que lo necesita)
+ *
+ * Si la página ya corre dentro de claude.ai (window.claude existe), este archivo no hace nada.
+ * La primera vez que se abre, la base se siembra con los datos de demostración de js/demo.js (inventados).
+ *
+ * Usar tu propia key (opcional, se guarda solo en este navegador): en la consola del navegador,
+ *   KASANOV_RUNTIME.setSettings({ apiKey: "sk-ant-..." })   y recarga la página.
+ * Volver a empezar con la demo:   KASANOV_RUNTIME.reset()
  */
 (function () {
   "use strict";
+  if (window.claude && typeof window.claude.use === "function") return; // dentro de claude.ai manda la plataforma real
 
   const DB_KEY = "kasanov:db:v1";
   const SET_KEY = "kasanov:settings:v1";
   const API_URL = "https://api.anthropic.com/v1/messages";
-  // Modelos por defecto. Si alguno deja de existir, cámbialo en Ajustes por uno vigente:
+  // Modelos por defecto. Si alguno deja de existir, cámbialo con setSettings({models:{...}}):
   // https://docs.claude.com/en/docs/about-claude/models/overview
   const DEFAULT_MODELS = { quick: "claude-haiku-5-5", default: "claude-sonnet-5-5", complex: "claude-opus-5-5" };
   const MAX_TOKENS = { quick: 1500, default: 3000, complex: 4000 };
 
-  const clone = (o) => JSON.parse(JSON.stringify(o));
-  const pad = (n) => String(n).padStart(2, "0");
-  const isoDay = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 
   /* ---------------- almacenamiento ---------------- */
   let storageOK = true;
@@ -52,7 +57,7 @@
     };
     try { localStorage.setItem(SET_KEY, JSON.stringify(next)); }
     catch (e) { throw new Error("Este navegador bloquea el almacenamiento local; no se pudo guardar."); }
-    return next;
+    return { apiKey: next.apiKey ? "(guardada)" : "", models: next.models };
   }
 
   /* ---------------- base de datos (API tipo Firestore) ---------------- */
@@ -64,7 +69,7 @@
 
   function snap(path) {
     const d = mem[path];
-    return { id: lastSeg(path), exists: d !== undefined, data: () => (d === undefined ? undefined : clone(d)), metadata: meta };
+    return { id: lastSeg(path), exists: d !== undefined, data: () => clone(d), metadata: meta };
   }
   function checkPath(p, even) {
     const segs = typeof p === "string" ? p.split("/") : [];
@@ -185,45 +190,18 @@
     });
   });
 
-  /* ---------------- configuración inicial ---------------- */
+  /* ---------------- siembra: datos de demostración (inventados) ---------------- */
   function seed() {
-    if (mem["config/main"]) return;
-    const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    mem["config/main"] = {
-      start: isoDay(d), owner: "", context: "", goal: "",
-      aiRole: "Copiloto con explicación: Claude puede escribir código en tus proyectos, pero explica cada parte para que la entiendas y la puedas defender.",
-      habits: [
-        { id: "estudio", name: "Estudio", priority: true },
-        { id: "ejercicio", name: "Ejercicio", priority: true },
-        { id: "sueno", name: "Dormir 8 h" },
-        { id: "meditacion", name: "Meditación" },
-        { id: "caminata", name: "Caminata" },
-        { id: "idiomas", name: "Idiomas" },
-      ],
-      bonus: [
-        { id: "ducha", name: "Ducha fría" },
-        { id: "hogar", name: "Tarea del hogar" },
-        { id: "commit", name: "Commit en un proyecto" },
-        { id: "lectura", name: "Lectura" },
-      ],
-      bonusPerPoint: 3,
-      weekMins: [3, 3, 4, 4, 5, 5, 6],
-      studyTargetMin: [120, 150, 180, 210, 240, 270, 300],
-      departments: [
-        { id: "aprendizaje", name: "Aprendizaje", mission: "Lee tus sesiones, lo que construiste y dónde te trabaste. Prioriza lo que practicas de verdad, convierte lo aprendido en tarjetas de repaso y señala huecos concretos." },
-        { id: "carrera", name: "Rumbo profesional", mission: "Descubre con evidencia qué camino profesional te conviene: cruza tus habilidades probadas y en práctica, tus proyectos y lo que disfrutas construir con el mercado real (empleo remoto, freelance, productos propios, roles híbridos). Trata lo no probado como hipótesis y propón experimentos pequeños para validarlo. Cuida tu portafolio, GitHub y CV." },
-        { id: "habitos", name: "Hábitos y energía", mission: "Mide adherencia, racha y energía. Ajusta la exigencia semanal hacia arriba o abajo, sin culpa, para superar tu mejor momento." },
-        { id: "sistema", name: "Auditoría del sistema", mission: "Revisa si el sistema se está usando y dónde hay fricción, atiende tus solicitudes de mejora y propone cambios concretos." },
-        { id: "finanzas", name: "Finanzas", mission: "Cuida tu dinero con frialdad de inversionista: solo hechos y cifras, decisiones explícitas (sí o no, ganancia o pérdida), sin darte por tu lado ni aprobar gastos innecesarios, y reconociendo las buenas ideas. Opina en toda decisión personal o de dinero, protege el colchón y busca multiplicar tu capital. Señala temas legales e impuestos sin sustituir a un contador." },
-      ],
-      updated: new Date().toISOString(),
-    };
-    mem["changelog/l0001"] = { date: isoDay(new Date()), text: "Sistema creado en este navegador." };
+    if (mem["config/main"]) return false;
+    const demo = typeof window.KASANOV_DEMO === "function" ? window.KASANOV_DEMO(new Date()) : null;
+    if (demo) Object.keys(demo).forEach((k) => { mem[k] = demo[k]; });
+    else mem["config/main"] = { start: new Date().toISOString().slice(0, 10), owner: "", context: "", goal: "", habits: [], bonus: [], updated: new Date().toISOString() };
     writeStore();
+    return !!demo;
   }
-  seed();
+  const seeded = seed();
 
-  /* ---------------- Claude (API de Anthropic) ---------------- */
+  /* ---------------- Claude real (API de Anthropic, con tu key) ---------------- */
   const fail = (code, message, extra) => Object.assign({ code, message }, extra || {});
 
   async function callClaude(input, opts) {
@@ -285,33 +263,89 @@
     return { ok: false };
   }
 
-  async function sample(input, opts) {
-    const r = await callClaude(input, opts);
-    if (opts && typeof opts.onText === "function") { try { opts.onText({ text: r.text, delta: r.text }); } catch (e) { console.error(e); } }
-    return r;
-  }
-  sample.json = async function (input, opts) {
-    const r = await callClaude(input, Object.assign({}, opts, { json: true }));
-    const p = parseJSON(r.text);
-    if (!p.ok || r.truncated) throw fail("invalid_json", "La respuesta no fue JSON válido.", { text: r.text });
-    return p.value;
+  const realSample = {
+    json: async function (input, opts) {
+      const r = await callClaude(input, Object.assign({}, opts, { json: true }));
+      const p = parseJSON(r.text);
+      if (!p.ok || r.truncated) throw fail("invalid_json", "La respuesta no fue JSON válido.", { text: r.text });
+      return p.value;
+    },
+    limits: async () => ({ maxPromptBytes: 262144 }),
   };
-  sample.limits = async () => ({ maxPromptBytes: 262144 });
 
-  /* ---------------- interfaz pública ---------------- */
+  /* ---------------- Claude SIMULADO (modo demo, sin key y sin red) ----------------
+     Reconoce el tipo de llamada por su prompt y devuelve un JSON con la forma que la app espera, marcado como demo.
+     Sirve para recorrer la orquestación completa (planner → 5 despachos → revisión → síntesis) sin gastar nada. */
+  const DEPTS = { aprendizaje: "Atenea", carrera: "Jano", habitos: "Heracles", finanzas: "Moneta", sistema: "Hefesto" };
+  const D = "[demo] ";
+  const hoy = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
+  function deptOf(p) {
+    const ag = (/Eres el agente del departamento ([^,.\n]+)/.exec(p) || [])[1] || "";
+    return /Aprendizaje/.test(ag) ? "aprendizaje" : /Rumbo/.test(ag) ? "carrera" : /Hábitos/.test(ag) ? "habitos" : /Finanzas/.test(ag) ? "finanzas" : /Auditor/.test(ag) ? "sistema" : "";
+  }
+  const FINDINGS = {
+    aprendizaje: ["Llevas 3 días seguidos con minutos de estudio en la bitácora.", "Repasa hoy las tarjetas que vencen y anota un «Aprendí» corto.", "Saber: buen ritmo de estudio esta semana."],
+    carrera: ["Tu misión principal tiene 2 de 5 pasos cumplidos.", "Cumple el siguiente paso de tu misión principal (45 min).", "Rumbo: la misión principal avanza; no abras otra todavía."],
+    habitos: ["Cumpliste tus hábitos prioritarios 4 de los últimos 7 días.", "Entrena 30 min antes de las 19:00 y marca el hábito.", "Ritual: constancia media; cuida el sueño."],
+    finanzas: ["Una cuenta de ejemplo tiene saldo al 0% de rendimiento.", "Revisa 15 min si conviene mover parte a una cuenta que rinda.", "Finanzas: el colchón está completo; hay dinero sin rendir."],
+    sistema: ["La bitácora y Rumbo se usan a diario; Finanzas casi no.", "Abre Diagnóstico y revisa el Registro de eventos de hoy.", "Sistema: sin errores nuevos en el registro."],
+  };
+  async function simJson(p) {
+    await new Promise((r) => setTimeout(r, 350));
+    p = String(p || "");
+    const t = hoy();
+    if (/CORRIGE TU DESPACHO/.test(p)) return { estado: D + "Estado corregido al " + t };
+    if (/Eres el agente del departamento/.test(p)) {
+      const id = deptOf(p), f = FINDINGS[id] || FINDINGS.sistema;
+      return { hallazgo: D + f[0], evidencia: "Datos de demostración al " + t, recomendacion: { accion: f[1], duracion: "30 min", terminado: "Queda anotado en la app" },
+        confianza: "media", para: { agente: "", porque: "" }, pregunta: "", faltan: [], cambios: [], sobre_ti: [], patron: null, proposals: [], estado: D + f[2] };
+    }
+    if (/Integra los despachos/.test(p)) {
+      return { summary: D + "Respuesta simulada: el consejo completo revisó tus 5 terrenos con datos de demostración. Con tu propia API key responde Claude de verdad.",
+        next: "Cumple el siguiente paso de tu misión principal", rumbo_consejo: D + "Sostener la misión principal y la constancia antes de abrir frentes nuevos.",
+        terrenos: { saber: FINDINGS.aprendizaje[2], rumbo: FINDINGS.carrera[2], ritual: FINDINGS.habitos[2], finanzas: FINDINGS.finanzas[2], sistema: FINDINGS.sistema[2] },
+        acciones: [{ accion: "Cumplir el siguiente paso de la misión principal", hora: "18:00", terminado: "Paso marcado en Rumbo", basado_en: ["carrera"] }],
+        cambios: [], descartados: [], conflicto: "",
+        tablero: { capacidad: { nivel: "media", minutos: 60, porque: "demo" }, urgencia: "", direccion: "", huecos: [], mision_del_dia: "Cumplir un paso de la misión principal", mision_pasos: [] } };
+    }
+    if (/Responde solo con JSON: \{"title"/.test(p)) return { title: "Ronda de demostración", why: D + "Plan simulado.", plan: Object.keys(DEPTS).map((dept) => ({ dept, task: "Revisa tu terreno con los datos de hoy." })) };
+    if (/"frase"/.test(p)) return { frase: "Hoy cuenta lo que terminas, no lo que empiezas." };
+    if (/"reply"/.test(p)) return { reply: D + "Esto es una respuesta simulada. Para chatear de verdad con los agentes, guarda tu API key de Anthropic (ver README).", sobre_ti: [], cambios: [], recomendacion: null, patron: null };
+    if (/"nombre"/.test(p) && /"parecido"/.test(p)) return { nombre: "Tema de demostración", parecido: "" };
+    if (/"score"/.test(p)) return { score: 2, comment: D + "Evaluación simulada." };
+    if (/"day":\{/.test(p) || /REGISTRO RÁPIDO/.test(p)) return { summary: D + "Registro simulado: en modo demo no se interpreta tu texto.", day: { hice: "", aprendi: "", trabe: "", decidi: "", studyMin: 0, habits: [], bonus: [] }, projects: [], skills: [], cards: [] };
+    return { summary: D + "Respuesta simulada.", items: [], pasos: [], steps: [] };
+  }
+  const demoSample = { json: (input) => simJson(typeof input === "string" ? input : JSON.stringify(input)), limits: async () => ({ maxPromptBytes: 262144 }) };
+
+  /* ---------------- descargas ---------------- */
+  const downloads = {
+    async save({ filename, data }) {
+      const blob = data instanceof Blob ? data : new Blob([data], { type: /\.json$/i.test(filename) ? "application/json" : "application/octet-stream" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename || "kasanov.txt";
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    },
+  };
+  const user = { id: async () => "local", can: async () => true, canEdit: async () => true, isOwner: async () => true };
+
+  /* ---------------- interfaz pública: la misma que da claude.ai ---------------- */
   window.claude = {
     use: async (name) => {
       if (name === "db") return db;
-      if (name === "sample") return getSettings().apiKey ? sample : null;
-      return null; // mcp, user y demás capacidades de claude.ai no existen aquí
+      if (name === "sample") return getSettings().apiKey ? realSample : demoSample;
+      if (name === "downloads") return downloads;
+      if (name === "user") return user;
+      return null; // mcp, permissions y demás capacidades de claude.ai no existen aquí
     },
   };
 
   window.KASANOV_RUNTIME = {
     standalone: true,
+    seededDemo: seeded,
+    claudeMode: () => (getSettings().apiKey ? "api" : "demo"),
     DEFAULT_MODELS,
     storageOK: () => storageOK,
-    getSettings,
+    getSettings: () => { const s = getSettings(); return { apiKey: s.apiKey ? "(guardada)" : "", models: s.models }; },
     setSettings,
     test: (apiKey, model) => callClaude("Responde solo con la palabra: listo", { modelTier: "quick", apiKey, model }).then((r) => r.text),
     exportJSON: () => JSON.stringify({ app: "sistema-kasanov", version: 1, exported: new Date().toISOString(), data: mem }, null, 2),
@@ -320,6 +354,6 @@
       if (!o || o.app !== "sistema-kasanov" || !o.data || typeof o.data !== "object") throw new Error("El archivo no es un respaldo de Sistema KASANOV.");
       mem = o.data; writeStore();
     },
-    reset: () => { mem = {}; writeStore(); seed(); },
+    reset: () => { mem = {}; writeStore(); seed(); location.reload(); },
   };
 })();
