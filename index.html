@@ -31,7 +31,7 @@ header.top{position:relative;display:flex;flex-wrap:wrap;align-items:center;just
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,193,90,.6) 16%,rgba(255,193,90,.6) 84%,transparent)}
 header.top::before{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 12px 2px rgba(255,193,90,.7)}
 h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,4.6vw,2.3rem);letter-spacing:.14em;margin:0;line-height:1;background:linear-gradient(180deg,#FFF3C9 0%,#FFC15A 55%,#B8862E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(255,193,90,.35))}
-h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-bottom:7px}
+h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:7px}
 h2{font-family:var(--f-display);font-weight:600;font-size:1.12rem;margin:0;letter-spacing:.07em;text-wrap:balance}
 h3{font-family:var(--f-display);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
 .hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -530,6 +530,7 @@ body.qn-open .fab{opacity:0;pointer-events:none}
 #qn-bx-list .imv{padding:3px 8px;min-height:28px;font-size:.78rem}
 </style>
 <link rel="stylesheet" href="css/listas.css">
+<link rel="stylesheet" href="css/publico.css">
 <style>
 @media (max-width:560px){body.qn-open .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}}
 @media (max-width:640px){.lgrid{grid-template-columns:minmax(0,1fr)}}
@@ -1511,7 +1512,7 @@ body.props-open,body.forge-open{overflow:hidden}
 
 <div class="wrap">
   <header class="top">
-    <h1><small>Centro de mando</small>KASANOV</h1>
+    <h1>KASANOV<small>Centro de mando</small></h1>
     <div class="hdr-r">
       <span class="weekpill" id="weekpill">Semana —</span>
       <button class="iconbtn eco-hdr" type="button" id="eco-hdr" hidden title="Modo ahorro activo: todo va en el modelo rápido. Toca para apagarlo." aria-label="Modo ahorro activo. Toca para apagarlo.">Modo ahorro</button>
@@ -1998,6 +1999,8 @@ body.props-open,body.forge-open{overflow:hidden}
     </div>
     <section class="panel" id="p-ajsis" hidden>
 
+    <div class="card rkprev" id="idi-card"><div class="stack" style="gap:2px;min-width:0"><strong>Idioma · Language</strong><p class="hint" style="margin:0">Los textos de la app, en español o inglés. Lo que tú escribes no se traduce. Se recuerda en todos tus dispositivos.</p></div><div class="row" style="gap:6px" role="group" aria-label="Idioma"><button class="btn primary" type="button" data-idi="es" aria-pressed="true" data-sin-t>Español</button><button class="btn" type="button" data-idi="en" aria-pressed="false" data-sin-t>English</button></div></div>
+
     <div class="card rkprev ecobox"><div class="stack" style="gap:2px;min-width:0"><div class="row" style="gap:8px"><strong>Modo ahorro</strong><span class="chip" id="eco-chip">Apagado</span></div><p class="hint" style="margin:0">Todos los agentes, la síntesis de Odín y el chat usan el modelo rápido. Gasta mucho menos de tu uso; las respuestas salen más cortas y menos finas. Se recuerda en todos tus dispositivos. El conteo de llamadas está en Diagnóstico.</p></div><button class="btn primary" type="button" id="eco-btn" aria-pressed="false">Activar modo ahorro</button></div>
 
     <div class="card rkprev" id="resp-card"><div class="stack" style="gap:2px;min-width:0"><div class="row" style="gap:8px"><strong>Respaldo de tus datos</strong><span class="chip" id="resp-chip">Sin respaldo en este dispositivo</span></div><p class="hint" style="margin:0" id="resp-msg">Baja todos tus datos (días, finanzas, misiones, listas, agenda, entreno y lo demás) a un archivo .json en tu equipo. Solo lee: no cambia nada ni usa Claude.</p></div><div class="row" style="gap:8px"><button class="btn primary" type="button" id="resp-go">Preparar respaldo</button><button class="btn" type="button" id="resp-save" hidden>Guardar archivo</button></div></div>
@@ -2048,6 +2051,7 @@ body.props-open,body.forge-open{overflow:hidden}
       <div class="card stack" id="dg-peso"></div>
       <div class="card stack" id="dg-mapa"></div>
       <div class="card stack" id="dg-ev"></div>
+      <div class="card stack" id="dg-idi"></div>
       <div class="card stack" id="dg-perf"></div>
       <div class="card stack">
         <div class="row between"><h2>Diagnóstico de agentes</h2><button class="btn" type="button" id="dg-run">Correr ronda completa</button></div>
@@ -2261,7 +2265,9 @@ body.props-open,body.forge-open{overflow:hidden}
 
 <script src="js/demo.js"></script>
 <script src="js/runtime.js"></script>
+<script src="js/publico.js"></script>
 <script src="js/adaptadores.js"></script>
+<script src="js/idioma/en.js"></script>
 <script src="js/nucleo.js"></script>
 <script src="js/piezas/listas.js"></script>
 <script src="js/piezas/rumbo.js"></script>
@@ -3265,13 +3271,18 @@ function useLoad(s){const o={};s.docs.forEach(x=>{o[x.id]=x.data()});for(const d
 function useWrap(raw){if(!raw)return raw;
   return{raw,limits(){return raw.limits?raw.limits():Promise.reject({code:"unsupported"})},json(p,o){o=Object.assign({},o||{});const k=o.kind||"otros",rt=!!o.retry;delete o.kind;delete o.retry;
     if(ECO&&o.modelTier!=="quick")o.modelTier="quick";useBump(k,o.modelTier||"default",rt,typeof p==="string"?p.length:JSON.stringify(p||"").length);
-    return raw.json(p,o).catch(e=>{if(!(e&&(e.code==="cancelled"||e.name==="AbortError")))logErr("agentes","Claude · "+(USE_N[k]||k)+(rt?" (reintento)":""),e);throw e})}}}
+    return raw.json(N.idiomaPrompt(p),o).catch(e=>{if(!(e&&(e.code==="cancelled"||e.name==="AbortError")))logErr("agentes","Claude · "+(USE_N[k]||k)+(rt?" (reintento)":""),e);throw e})}}}
 function ecoPaint(){const h=$("eco-hdr");if(h)h.hidden=!ECO;const b=$("eco-btn"),c=$("eco-chip");if(b){b.setAttribute("aria-pressed",ECO);b.textContent=ECO?"Apagar modo ahorro":"Activar modo ahorro";b.className="btn"+(ECO?"":" primary")}
   if(c){c.className="chip"+(ECO?" ok":"");c.textContent=ECO?"Activo":"Apagado"}
   if(!running){const st=$("c-state");if(st)st.textContent="En espera"+(ECO?" · ahorro":"")}}
 function ecoSet(v,remote){v=!!v;if(v===ECO&&remote)return;ECO=v;try{localStorage.setItem("eco",v?"1":"0")}catch(e){}ecoPaint();
   if(!remote){if(db)save("system/eco",{on:v,updated:nowISO()});toast(v?"Modo ahorro activo: todo va en el modelo rápido":"Modo ahorro apagado")}}
 $("eco-btn").onclick=()=>ecoSet(!ECO);
+/* P28 · interruptor de idioma: escribe config/main.idioma (aditivo) y sigue la preferencia de otro dispositivo; el motor está en el núcleo */
+function idiPaint(){const l=N.idioma();document.querySelectorAll("[data-idi]").forEach(b=>{const on=b.dataset.idi===l;b.setAttribute("aria-pressed",on);b.className="btn"+(on?" primary":"")})}
+function idiSet(l){const ch=N.ponerIdioma(l);idiPaint();if(ch&&S.config&&db){const nc=Object.assign({},S.config,{idioma:l,updated:nowISO()});S.config=nc;save("config/main",nc)}}
+function idiDeConfig(){try{const l=S.config&&S.config.idioma;if((l==="es"||l==="en")&&l!==N.idioma())N.ponerIdioma(l);idiPaint()}catch(e){logErr("interfaz","idioma: preferencia",e)}}
+document.querySelectorAll("[data-idi]").forEach(b=>b.addEventListener("click",()=>idiSet(b.dataset.idi)));idiPaint();
 $("eco-hdr").onclick=()=>{ecoSet(false);setTimeout(()=>{try{toastUndo("Modo ahorro apagado: vuelve el modelo normal.",()=>ecoSet(true))}catch(e){logErr("interfaz","modo ahorro: deshacer",e)}},50)};
 {const h=$("eco-hdr");if(h)h.hidden=!ECO}
 function renderUse(){const el=$("dg-use");if(!el)return;const t=today(),days=[];for(let i=0;i<7;i++)days.push(addDays(t,-i));
@@ -3361,6 +3372,7 @@ function renderSensors(){const el=$("dg-err"),pf=$("dg-perf");
   const pw=$("dg-peso");if(pw){const h=pesoHTML();if(pw.__h!==h){pw.innerHTML=h;pw.__h=h}}
   const mp=$("dg-mapa");if(mp){const h=mapaHTML();if(mp.__h!==h){mp.innerHTML=h;mp.__h=h}}
   const ev=$("dg-ev");if(ev)try{CR_PZ.diag(ev)}catch(e){logErr("interfaz","diagnóstico: registro de eventos",e)}
+  const di=$("dg-idi");if(di)try{N.idiomaPintar(di)}catch(e){logErr("interfaz","diagnóstico: idioma",e)}
   if(pf){const m=PERF.marks,nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||null,f=PERF.fr.last;
     const mapSt=document.hidden?"en pausa (pestaña oculta)":$("p-nexo").hidden?"sin dibujar (estás en otra vista)":f?msTxt(f.avg).replace(" ms","")+" ms por cuadro · máx "+msTxt(f.max)+" · "+f.fps+" cuadros/s":"midiendo…";
     const tiles=[["Página lista",nav&&nav.domContentLoadedEventEnd?nav.domContentLoadedEventEnd:Math.round(PERF.t0)],["Claude disponible",m.claude],["Base de datos",m.base],["Primer dibujo",m.primer],["Tus datos en pantalla",m.datos]];
@@ -9430,7 +9442,7 @@ function onErr(e,where){logErr(pathArea(where),"lectura en vivo de "+(where||"da
   try{db=await AD.datos()}catch(e){db=null}N.usarDatos(db);
   perfMark("base");if(!db){banner("Abre el centro de mando con tu sesión de Claude iniciada para guardar y ver tus datos.");return}
   diagLoad();
-  db.doc("config/main").onSnapshot(s=>{S.config=s.exists?s.data():null;banner(s.exists?"":"Preparando tu configuración…");soon()},e=>onErr(e,"config/main"));
+  db.doc("config/main").onSnapshot(s=>{S.config=s.exists?s.data():null;banner(s.exists?"":"Preparando tu configuración…");idiDeConfig();soon()},e=>onErr(e,"config/main"));
   db.doc("finance/main").onSnapshot(s=>{S.fin=s.exists?s.data():null;soon();setTimeout(finMigrate,900);try{finOnData()}catch(e){logErr("datos","finanzas: eventos",e)}},e=>onErr(e,"finance/main"));
   db.doc("system/forced").onSnapshot(s=>{S.forced=s.exists?s.data():null;soon()},e=>onErr(e,"system/forced"));
   db.collection("days").where("date",">=",addDays(today(),-180)).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});if(chains["days/"+cur]&&S.days[cur])o[cur]=Object.assign({},o[cur],S.days[cur]);S.days=o;soon();if(AUTOC!==today())setTimeout(()=>{try{ritAutoClose()}catch(e){logErr("datos","cierre automático",e)}},1500)},e=>onErr(e,"days"));

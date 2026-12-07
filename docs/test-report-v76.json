@@ -1,13 +1,14 @@
 {
- "fecha": "2026-12-03T02:13:42.966Z",
- "version": "v72",
- "huella": "ca68dba9abe2",
+ "fecha": "2026-12-07T03:47:38.317Z",
+ "version": "v76",
+ "huella": "b699dd444c96",
  "archivos": [
   "index.html",
   "css/rumbo.css",
   "css/cronica.css",
   "css/listas.css",
   "js/adaptadores.js",
+  "js/idioma/en.js",
   "js/nucleo.js",
   "js/piezas/listas.js",
   "js/piezas/rumbo.js",
@@ -15,19 +16,19 @@
  ],
  "datos": "sintéticos",
  "veredicto": "OK",
- "seg": 460,
+ "seg": 542,
  "pruebas": [
   {
    "id": "humo",
    "que": "Base · P4 a P14 (v45 a v57): 13 vistas, Agenda con capas, 19 APIs, Nota rápida, bitácora, Listas, Dinero y Compromisos",
    "estado": "OK",
-   "seg": 267
+   "seg": 268
   },
   {
    "id": "humo58",
    "que": "v58 · avisos conocidos y contadores de la Nota rápida",
    "estado": "OK",
-   "seg": 56
+   "seg": 57
   },
   {
    "id": "humo16b",
@@ -39,13 +40,13 @@
    "id": "humo60",
    "que": "v60 · los pasos de Jano ya no se cortan",
    "estado": "OK",
-   "seg": 19
+   "seg": 20
   },
   {
    "id": "humo61",
    "que": "v61 · Umbral, meta, capítulos, reliquias y decisiones (P16 entrega 2)",
    "estado": "OK",
-   "seg": 92,
+   "seg": 93,
    "comprobaciones": 513
   },
   {
@@ -94,7 +95,7 @@
    "id": "humo68",
    "que": "v68 · Bitácora por pasos: Cuéntame tu día repartido, una pregunta a la vez (Enter, Saltar, Atrás), resumen, guardar y cerrar en una escritura igual que logWrite con Deshacer exacto, temas que se ponen solos, tema nuevo local y Nombrar con Claude simulado (P21b)",
    "estado": "OK",
-   "seg": 40,
+   "seg": 41,
    "comprobaciones": 89
   },
   {
@@ -115,7 +116,7 @@
    "id": "humo71",
    "que": "v71 · Consejo completo y temporada nueva: toda misión convoca a los 5 (Claude simulado), mapas de Jano (Rumbo) y Atenea (estudio y habilidades), estado obligatorio, síntesis por terreno, agente que falla, Modo ahorro, sin rumbo.js; temporada automática (7 sí, 6 no), Deshacer, botón manual, cambio de agente y paridad con la v70 a 1280 y 400 px (P27)",
    "estado": "OK",
-   "seg": 70,
+   "seg": 71,
    "comprobaciones": 70
   },
   {
@@ -124,8 +125,22 @@
    "estado": "OK",
    "seg": 38,
    "comprobaciones": 110
+  },
+  {
+   "id": "humo73",
+   "que": "v73 · P28 · inglés y español: orden de carga y catálogo, paridad en español con la v72 (referencias/v72/), interruptor ES/EN y preferencia entre dispositivos, terrenos sin español en inglés, nada del diccionario en la base, vuelta a español, sin catálogo y sensor «Textos sin traducir»",
+   "estado": "OK",
+   "seg": 85,
+   "comprobaciones": 90
+  },
+  {
+   "id": "humo76",
+   "que": "v76 · P28e · ajustes del inglés: ejemplos grises de los textarea, encabezado (KASANOV arriba), ceremonia y galería de rangos con la frase de Odín, patrono del día, misión con descartes y revisiones, Runway, sensor de tramos {r} y paridad en español con la v75 (referencias/v75/)",
+   "estado": "OK",
+   "seg": 79,
+   "comprobaciones": 40
   }
  ],
- "nota": "M3.1b · Registro de eventos, contadores y Crónica",
- "nota_publica": "Report of the private regression suite (Playwright, synthetic data) run on 2026-12-03 against the private v72 build (fingerprint 'huella'). The public build differs only in the strings listed in the CHANGELOG (personal data removed) and the local platform scripts. Checks are counted only by the test files that print their number."
+ "nota": "P28e · ajustes del inglés",
+ "nota_publica": "Report of the private regression suite (Playwright, synthetic data) run on 2026-12-07 against the private v76 build (fingerprint 'huella'). The public build differs only in the strings listed in the CHANGELOG (personal data removed) and the public-version scripts (runtime, demo, start screen). Checks are counted only by the test files that print their number."
 }

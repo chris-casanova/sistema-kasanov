@@ -1,9 +1,28 @@
 # Changelog
 
-All notable changes from **v42** (the previous public version) to **v72**, grouped by area rather than listed version by version.
+All notable changes since **v42** (the first public version), grouped by area rather than listed version by version.
 Dates are 2026. Each item names the version where it landed.
 
-## [v72] · 2026-12-02 · public release
+## [v76] · 2026-12-07 · live demo, start screen and English
+
+### Public version (this repository)
+- **Live demo on GitHub Pages.** The repo is a static site: no build step, no server.
+- **Start screen with three paths.** *Try the demo* (invented data, simulated Claude), *Use it with your data* (start empty or load a backup downloaded from the app) and *Enter with an API key*. A language switch (English / Spanish) comes first and follows the browser by default.
+- **API key settings.** Paste, test and delete your Anthropic key from the top bar. It lives only in your browser's `localStorage`, never in the code, the repo or a backup. The app switches between the simulated and the real Claude on the next call, without reloading.
+- **Guided tour (~1 minute, both languages).** The Nexus, a council mission you can run on the spot, Heading (*Rumbo*), the Chronicle and Diagnostics with the piece map.
+- **Load a backup.** The backup file the app downloads (*Settings → Backup of your data*) can be checked, summarized and loaded in any browser: a way to move your data by hand between devices.
+- **Demo data in both languages.** User content is not translated by design, so the English demo ships its own English data (missions, habits, journal, cards, accounts).
+- **Smoke test: 44 → 120 checks.** It now covers the start screen, the tour, the language switch, the API key against a simulated Anthropic API, a backup round trip and starting empty, and runs the app checks in both languages at 1280 px and 400 px.
+- New files of the public layer: `js/publico.js`, `css/publico.css` and `.nojekyll`. `js/runtime.js` gained the paths, backup loading and a per-call switch between simulated and real Claude; `js/demo.js` takes a language.
+
+### English and Spanish (v73–v76)
+- **A translation layer, not a rewrite (v73).** A gettext-style catalog in `js/idioma/en.js` (2,172 entries: the Spanish text is the key) and a translator in the core that subtitles what is on screen, with slots for numbers, dates, user content and sub-phrases. The Spanish original stays byte-identical (parity test against the previous build) and nothing from the dictionary reaches the database.
+- **The whole app in English (v73–v74):** frame, Nexus, profile, ranks, Heading, Lists, Chronicle, Finance, Agenda and Ritual, Training, Work, Claude usage, Diagnostics and shared dialogs.
+- **Claude answers in the chosen language (v75):** one line added at the single choke point of every call; agent personas, council phrases and local answers translated line by line.
+- **A sensor for what is missing.** *Diagnostics → Untranslated texts* lists what is still in Spanish, ready to copy into the next catalog update.
+- **Polish after the first real use (v76):** greyed examples in text areas, Odin's rank-up lines, mission scene lines, the patron of the day, and *Runway* as the English name of the emergency fund.
+
+## [v72] · 2026-12-02 · first release of the new architecture
 
 ### Architecture: from a monolith to pieces
 - **Platform plugs (v63).** `js/adaptadores.js` is now the *only* file that talks to the platform (`window.claude.use`). Everything else goes through its plugs: data, AI, connectors, permissions, identity, downloads. Moving the app off Claude means rewriting that one file. `tools/stats.sh` checks it.
@@ -45,7 +64,7 @@ Dates are 2026. Each item names the version where it landed.
 
 ### Public build (this repository)
 - **Local platform:** `js/runtime.js` provides the same capabilities as claude.ai (local database, Claude through your own API key or a simulated Claude, downloads) and `js/demo.js` seeds invented demo data around today's date.
-- **Privacy:** the owner's personal profile, location, finance examples, training data, other people's names and a scheduled-task id were replaced with neutral examples. The app code is otherwise the same as the private v72 build.
+- **Privacy:** the owner's personal profile, location, finance examples, training data, other people's names and a scheduled-task id were replaced with neutral examples (since v76, also in the English catalog). The app code is otherwise the same as the private build.
 
 ## [v42] · 2026-10-16
 Previous public version: single page with `js/app.js`, `css/styles.css` and `js/runtime.js`.

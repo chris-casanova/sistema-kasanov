@@ -1,8 +1,9 @@
-/* Sistema KASANOV · núcleo (M2.2, v69, 13 nov 2026; desde M3.1a, v70, también PIEZA() y N.manifiestos; desde M3.1b, v72, el registro de eventos) · el «motor» común de la app, en su propio archivo.
+/* Sistema KASANOV · núcleo (M2.2, v69, 13 nov 2026; desde M3.1a, v70, también PIEZA() y N.manifiestos; desde M3.1b, v72, el registro de eventos; desde P28, v73-v75, el idioma) · el «motor» común de la app, en su propio archivo.
    Qué trae: utilidades de fechas y texto ($, esc, today, pretty…), avisos (toast, toastUndo), el estado S, los sensores (logErr,
    PERF, diagnóstico y avisos conocidos), el bus de eventos (BUS), las escrituras (save, del, putDoc, chains, PEND), el registro de
    piezas (pieza, PZ), la versión (APP_V), el redibujado diferido (soon), la tabla de pesos de los archivos (PESOS) y, desde v72,
-   el registro de eventos (hecho, derivar, narrar, eventos: lo único que escribe events/).
+   el registro de eventos (hecho, derivar, narrar, eventos: lo único que escribe events/) y, desde v73, el idioma (idioma, ponerIdioma,
+   t, el traductor y el sensor «Textos sin traducir»; el catálogo vive en js/idioma/en.js).
    Regla de entrada: solo lo que usan 3 o más partes de la app y no es de ningún terreno (decisión del autor, 11 nov). Los bloques
    pasaron tal cual desde el index; lo único que cambió es que lo que el núcleo necesita de afuera lo pide por 6 ganchos (H):
    mm (la máscara de cifras, que sigue en el index con Finanzas), view (qué vista está abierta), render (redibujar todo),
@@ -18,7 +19,7 @@ const H = { mm: s => String(s ?? ""), view: () => "", render: () => {}, guardado
 let db = null;   /* la base de datos la pone el arranque con usarDatos() */
 /* PESOS: bytes de cada archivo publicado, que deja el Taller al publicar (respaldo de la tarjeta «Peso por archivo»
    cuando el visor no da el tamaño de cada archivo). La prueba humo69 comprueba que coincida con los archivos. */
-const PESOS = {"index.html":1126162,"js/adaptadores.js":3999,"js/nucleo.js":23181,"js/piezas/listas.js":58335,"css/listas.css":7659,"js/piezas/rumbo.js":85260,"css/rumbo.css":8210,"js/piezas/cronica.js":13948,"css/cronica.css":4266};
+const PESOS = {"index.html":1127767,"js/adaptadores.js":3999,"js/nucleo.js":36413,"js/piezas/listas.js":58335,"css/listas.css":7659,"js/piezas/rumbo.js":85260,"css/rumbo.css":8210,"js/piezas/cronica.js":13948,"css/cronica.css":4266,"js/idioma/en.js":161201};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -62,7 +63,9 @@ function perfSummary(){const o={};for(const k in PERF.rview){const v=PERF.rview[
   return{marks:PERF.marks,renders:PERF.rn,avg:PERF.rn?+(PERF.rsum/PERF.rn).toFixed(1):0,max:+PERF.rmax.toFixed(1),slow:PERF.slow,views:o,map:PERF.fr.last||null,ua:String(navigator.userAgent||"").slice(0,120)}}
 function diagFlush(){if(!db||!ELOG.loaded)return;
   const all=ELOG.list.concat(ELOG.prev.filter(p=>!ELOG.list.some(r=>r.area===p.area&&r.where===p.where&&r.msg===p.msg&&r.ses===p.ses))).slice(0,60);
-  try{db.doc("diag/main").set({errors:all,known:ELOG.known,perf:perfSummary(),ses:ELOG.ses,updated:new Date().toISOString()}).catch(()=>{})}catch(e){}}
+  try{const o={errors:all,known:ELOG.known,perf:perfSummary(),ses:ELOG.ses,updated:new Date().toISOString()};
+    if(IDI.l==="en"&&IDI.miss.size){const e=idiomaEstado();if(e.faltan)o.sinTraducir={n:e.faltan,vistos:e.vistos,lista:e.lista.slice(0,40).map(x=>({k:x.k.slice(0,160),n:x.n})),at:o.updated}}   /* P28: el sensor, solo en inglés */
+    db.doc("diag/main").set(o).catch(()=>{})}catch(e){}}
 const KNOWN_N={gh_policy:"GitHub bloqueado por la política de tu organización",peso:"Un archivo de la app pasó su presupuesto de peso",eventos:"El registro de eventos de un día llegó a su tope de filas"};
 function diagMigrate(errs,known){const k=Object.assign({},known||{}),keep=[],pol=[];
   (Array.isArray(errs)?errs:[]).forEach(r=>{if(r&&r.area==="conectores"&&r.where==="GitHub"&&(r.code==="blocked_by_policy"||r.code==="approval_required"))pol.push(r);else keep.push(r)});
@@ -95,7 +98,7 @@ function putDoc(path,data){PEND[path]=(PEND[path]||0)+1;const i=path.indexOf("/"
 function snapMap(c,s){const o={};s.docs.forEach(d=>{o[d.id]=d.data()});for(const id in S[c])if(PEND[c+"/"+id]>0)o[id]=S[c][id];return o}
 function del(path){if(!db)return;chains[path]=(chains[path]||Promise.resolve()).then(()=>db.doc(path).delete()).catch(e=>{logErr(pathArea(path),"borrar "+path,e);toast("No se pudo borrar.")})}
 function pathArea(path){const c=String(path||"").split("/")[0];return c==="entreno"?"entreno":c==="agenda"?"agenda":c==="chats"||c==="dossiers"||c==="missions"?"agentes":"datos"}
-const APP_V="v72";
+const APP_V="v76";
 function toastUndo(msg,fn){const t=$("toast");t.textContent="";const s=document.createElement("span");s.textContent=H.mm(msg);const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="Deshacer";b.style.cssText="margin-left:12px;padding:4px 10px;min-height:0";b.onclick=()=>{t.hidden=true;fn()};t.append(s,b);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,9000)}
 const PZ={};
 function pieza(id,archivo,K,sust){const f=window.KSN&&window.KSN.piezas&&window.KSN.piezas[id];
@@ -198,9 +201,99 @@ function eventosEstado(){let p=0;for(const d in EV.q)p+=EV.q[d].length;
   return{n:EV.n,pendientes:p,guardadas:EV.guardadas,fallos:EV.fallos,ult:EV.ult,err:EV.err,tope:EV_MAX,gesto:EV_GESTO}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)eventosGuardar()});
 window.addEventListener("pagehide",()=>{eventosGuardar()});
+/* =================== P28 · IDIOMA (v73): español e inglés con un interruptor ===================
+   Cómo funciona, como los subtítulos de una película: la app se sigue «filmando» en español (el código no cambió sus textos) y,
+   si eliges inglés, un traductor pone los subtítulos encima de lo que se ve. El catálogo vive en js/idioma/en.js (español → inglés,
+   estilo gettext: el texto en español ES la clave). Así el español queda idéntico bit a bit y nada del diccionario llega a la base.
+   · idioma(): "es" o "en". ponerIdioma(l): cambia, guarda la copia del dispositivo (kasanov:idioma) y repinta; la preferencia que
+     sigue al usuario entre dispositivos es config/main.idioma (la escribe Configuración; aditiva, sin campo = español).
+   · traductor: con "en", un observador del DOM traduce cada texto visible y los atributos placeholder, title y aria-label al
+     aparecer. Busca en este orden: la frase exacta; la frase con sus fechas ({t}) y números ({n}) apartados; los patrones con
+     huecos ({x} se copia tal cual —tu contenido—, {r} y {t} se traducen, {n} es un número); y si trae « · », cada tramo por separado.
+     Lo que no está en el catálogo se queda en español (nunca un hueco). Nunca toca lo que escribes (textarea, contenido editable) ni [data-sin-t]; del textarea sí traduce su ejemplo gris (P28e).
+     Recuerda el original de cada texto: volver a español lo restaura sin recargar.
+   · t(texto, datos): lo mismo para el código (avisos del navegador, título); con "es" devuelve el texto tal cual.
+   · sensor «Textos sin traducir»: cuenta lo que se vio en pantalla con pinta de español y no está en el catálogo; al leerlo
+     (idiomaEstado) quita lo que es contenido tuyo (aparece tal cual en tus datos). Se guarda en diag/main.sinTraducir solo con "en". */
+const IDI={l:"es",cat:null,ex:null,pat:null,orig:new WeakMap(),oa:new WeakMap(),mo:null,cache:new Map(),miss:new Map(),ok:0,falta:0,err:""};
+try{if(localStorage.getItem("kasanov:idioma")==="en")IDI.l="en"}catch(e){}
+const IDI_NUM=/[-+]?\$?\d[\d,]*(?:\.\d+)?/g;
+const IDI_DOW={lun:"Mon",mar:"Tue","mié":"Wed",jue:"Thu",vie:"Fri","sáb":"Sat",dom:"Sun"},IDI_MON={ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"};
+const IDI_FECHA=/(?:\b(lun|mar|mié|jue|vie|sáb|dom) )?\b(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b(?: (\d{4}))?/g;
+const IDI_ES=/[áéíóúñ¿¡]|\b(?:de|la|el|los|las|del|que|con|por|para|sin|hoy|ayer|una?|tus?|más|aún|ya|se|al|es|y|o|días?|semana|nivel|meses|mes|anual|tasa|gastos?|fijos?|ingresos?|ahorro|neto|semanas|minutos|horas|sesión|sesiones|series|pendientes?|tarjetas?|notas?|veces|ej|bloque|libre)\b/i;
+const IDI_SKIP="script,style,textarea,[contenteditable],[data-sin-t],code,pre",IDI_SKIP_A=IDI_SKIP.replace("textarea,","");   /* P28e: un textarea guarda lo que escribes, pero su ejemplo gris (placeholder) y su título sí se traducen */
+const idiNorm=s=>String(s??"").replace(/\s+/g," ").trim();
+function idiFecha(m,dw,d,mo,y){return(dw?IDI_DOW[dw]+" ":"")+IDI_MON[mo]+" "+d+(y?", "+y:"")}
+function idiCat(){if(IDI.cat)return IDI.cat;const d=window.KSN&&KSN.idiomas&&KSN.idiomas.en;if(!d||!d.t){IDI.err="no cargó js/idioma/en.js";return null}
+  const ex=new Map(),pat=[],reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  for(const k in d.t){const v=d.t[k];if(typeof v!=="string")continue;const kn=idiNorm(k);
+    if(!/\{[xr]\}/.test(kn)){ex.set(kn,v);continue}
+    const toks=[],src=reEsc(kn).replace(/\\\{([xrtn])\\\}/g,(m,c)=>{toks.push(c);return c==="n"?"([-+]?\\$?\\d[\\d,]*(?:\\.\\d+)?)":"(.+?)"});
+    pat.push({re:new RegExp("^"+src+"$"),toks,v,lit:kn.replace(/\{[xrtn]\}/g,"").length})}
+  pat.sort((a,b)=>b.lit-a.lit);IDI.ex=ex;IDI.pat=pat;return IDI.cat=d}
+function idiLlenar(v,slots){const c={n:0,t:0,x:0,r:0};return v.replace(/\{([xrtn])\}/g,(m,k)=>{const a=slots[k]||[],i=c[k]++;return i<a.length?a[i]:m})}
+function idiTexto(s){if(/\S\s*\n\s*\S/.test(String(s??""))){const ls=String(s).split("\n"),tr=ls.map(l=>l.trim()?idiTexto(l):null);return tr.some(x=>x!=null)?ls.map((l,i)=>tr[i]??l).join("\n"):null}   /* P28c: un texto de varias líneas (respuestas locales) se traduce línea por línea */
+  const k=idiNorm(s);if(k.length<2)return null;if(IDI.cache.has(k))return IDI.cache.get(k);if(!idiCat())return null;
+  let r=IDI.ex.get(k);
+  if(r==null){const t=[],n=[];let kk=k.replace(IDI_FECHA,(...a)=>{t.push(idiFecha(...a));return"{t}"});kk=kk.replace(IDI_NUM,m=>{n.push(m);return"{n}"});
+    if(kk!==k){if(kk==="{t}")r=t[0];else{const v=IDI.ex.get(kk);if(v!=null)r=idiLlenar(v,{t,n})}}}
+  if(r==null)for(const p of IDI.pat){const m=p.re.exec(k);if(!m)continue;const sl={x:[],t:[],n:[],r:[]};
+    p.toks.forEach((c,i)=>{const g=m[i+1];sl[c].push(c==="t"||c==="r"?idiHueco(g):g)});r=idiLlenar(p.v,sl);break}
+  if(r==null&&k.includes(" · ")){const ps=k.split(" · "),tp=ps.map(x=>idiTexto(x));if(tp.some(x=>x!=null))r=ps.map((x,i)=>tp[i]??x).join(" · ")}
+  if(IDI.cache.size>6000)IDI.cache.clear();IDI.cache.set(k,r??null);return r??null}
+/* P28e: un tramo {r} o {t} que no está entero en el catálogo se intenta como lista («Heracles, Moneta, Jano»); si aun así no está, se queda
+   como venía y el sensor lo anota (antes la frase contaba como traducida aunque el tramo siguiera en español) */
+function idiHueco(g){let r=idiTexto(g);if(r==null&&g.includes(", ")){const ps=g.split(", "),tp=ps.map(x=>idiTexto(x));if(tp.some(x=>x!=null))r=ps.map((x,i)=>tp[i]??x).join(", ")}
+  if(r==null)idiFalta(g);return r??g}
+function idiFalta(s){if(!IDI_ES.test(s))return;const k=idiNorm(s).replace(IDI_FECHA,"{t}").replace(IDI_NUM,"{n}");if(k.length<2||!/[a-záéíóúñ]{2}/i.test(k))return;
+  IDI.falta++;const x=IDI.miss.get(k);if(x){x.n++;return}if(IDI.miss.size<400)IDI.miss.set(k,{n:1,ej:idiNorm(s).slice(0,160)})}
+function idiSalta(el,a){try{return!el||!!el.closest(a?IDI_SKIP_A:IDI_SKIP)}catch(e){return true}}
+function idiNodo(n){const s=n.nodeValue;if(!s||s.length<2||!/[A-Za-zÁ-ú¿¡]/.test(s))return;const o=IDI.orig.get(n);if(o&&o.en===s)return;
+  if(idiSalta(n.parentElement))return;const r=idiTexto(s);
+  if(r==null){idiFalta(s);return}
+  const out=s.match(/^\s*/)[0]+r+s.match(/\s*$/)[0];IDI.ok++;if(out!==s){IDI.orig.set(n,{es:s,en:out});n.nodeValue=out}}
+const IDI_ATR=["placeholder","title","aria-label"];
+function idiAtr(el,a){const s=el.getAttribute(a);if(!s)return;const m=IDI.oa.get(el)||{};if(m[a]&&m[a].en===s)return;
+  const r=idiTexto(s);if(r==null){idiFalta(s);return}if(r!==s){m[a]={es:s,en:r};IDI.oa.set(el,m);el.setAttribute(a,r)}}
+function idiArbol(root){if(!root)return;if(root.nodeType===3){idiNodo(root);return}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;
+  if(root.nodeType===1){if(!idiSalta(root,1))IDI_ATR.forEach(a=>{if(root.hasAttribute(a))idiAtr(root,a)});if(idiSalta(root))return}
+  const w=document.createTreeWalker(root,5);let x;while((x=w.nextNode())){if(x.nodeType===3)idiNodo(x);else if(x.attributes&&x.attributes.length)for(const a of IDI_ATR)if(x.hasAttribute(a)&&!idiSalta(x,1))idiAtr(x,a)}}
+function idiObservar(on){if(IDI.mo){IDI.mo.disconnect();IDI.mo=null}if(!on||!document.body)return;
+  IDI.mo=new MutationObserver(ms=>{try{for(const m of ms){if(m.type==="characterData")idiNodo(m.target);else if(m.type==="attributes"){if(!idiSalta(m.target,1))idiAtr(m.target,m.attributeName)}else m.addedNodes.forEach(idiArbol)}}catch(e){logErr("interfaz","traductor",e)}});
+  IDI.mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:IDI_ATR})}
+function idiRestaurar(){const w=document.createTreeWalker(document.body,5);let x;
+  while((x=w.nextNode())){if(x.nodeType===3){const o=IDI.orig.get(x);if(o&&x.nodeValue===o.en)x.nodeValue=o.es;IDI.orig.delete(x)}
+    else{const m=IDI.oa.get(x);if(m){for(const a in m)if(x.getAttribute(a)===m[a].en)x.setAttribute(a,m[a].es);IDI.oa.delete(x)}}}}
+function idiAplicar(){try{document.documentElement.lang=IDI.l;if(IDI.l==="en"){idiArbol(document.body);idiObservar(true)}else{idiObservar(false);idiRestaurar()}}catch(e){logErr("interfaz","idioma: aplicar",e)}}
+function idioma(){return IDI.l}
+function ponerIdioma(l){l=l==="en"?"en":"es";if(l===IDI.l)return false;IDI.l=l;IDI.cache.clear();try{localStorage.setItem("kasanov:idioma",l)}catch(e){}
+  idiAplicar();BUS.emit("idioma",l);soon();return true}
+function t(s,d){let r=String(s??"");if(IDI.l==="en"){const x=idiTexto(r);if(x!=null)r=x}return d?r.replace(/\{(\w+)\}/g,(m,k)=>k in d?String(d[k]):m):r}
+/* P28c · las respuestas de Claude en el idioma elegido: una línea al final de cada prompt (sin costo extra), solo con "en".
+   Los formatos fijos (claves del JSON, veredictos, estados, códigos) y los nombres que el usuario escribió no se traducen: los lee el código. */
+const IDI_PROMPT="IDIOMA DE LA RESPUESTA: inglés (en-US). Escribe en inglés todo el texto que va a leer el usuario (hallazgos, estados, acciones, resúmenes, frases, preguntas). NO traduzcas: las claves del JSON ni los valores fijos que el formato pide tal cual (veredictos como «Alineada», «Dispersa», «Desvío», «Sí», «No», «Depende», «Esperar»; estados, tipos, códigos e ids), ni los nombres que escribió el usuario (hábitos, misiones, pasos, cuentas, listas). Los dioses, con su nombre en inglés: Odin, Athena, Janus, Heracles, Moneta, Hephaestus.";
+function idiomaPrompt(p){if(IDI.l!=="en")return p;try{if(typeof p==="string")return p+"\n\n"+IDI_PROMPT;
+  if(Array.isArray(p)){const q=p.slice();for(let i=q.length-1;i>=0;i--)if(q[i]&&q[i].role==="user"&&typeof q[i].content==="string"){q[i]=Object.assign({},q[i],{content:q[i].content+"\n\n"+IDI_PROMPT});break}return q}}catch(e){logErr("agentes","idioma: prompt",e)}return p}
+/* lo que ves en pantalla pero el navegador pinta por fuera del DOM: confirmar, preguntar y avisar */
+["confirm","prompt","alert"].forEach(f=>{const o=window[f];if(typeof o!=="function")return;window[f]=function(m,...a){return o.call(window,IDI.l==="en"?t(m):m,...a)}});
+/* idiomaEstado: el sensor. Sin el contenido del usuario: se quita lo que aparece tal cual en sus datos (S) */
+function idiomaEstado(){let datos="";try{datos=JSON.stringify(S)}catch(e){}
+  const lista=[...IDI.miss.entries()].filter(([k,v])=>!(datos&&datos.includes(JSON.stringify(v.ej).slice(1,-1)))).map(([k,v])=>({k,n:v.n,ej:v.ej})).sort((a,b)=>b.n-a.n);
+  const c=idiCat();return{idioma:IDI.l,catalogo:c?IDI.ex.size+IDI.pat.length:0,error:IDI.err,traducidos:IDI.ok,vistos:IDI.falta,faltan:lista.length,lista}}
+/* la tarjeta «Idioma · textos sin traducir» de Diagnóstico: la cara del sensor (el index solo le presta el lugar, #dg-idi) */
+function idiHTML(){const E=idiomaEstado(),en=E.idioma==="en",top=E.lista.slice(0,15);
+  return `<div class="row between"><h2>Idioma · textos sin traducir</h2><span class="chip${E.error?" bad":en?(E.faltan?" warn":" ok"):""}" data-sin-t>${E.error?"sin catálogo":en?(E.faltan?E.faltan+" sin traducir":"todo traducido"):"Español"}</span></div>
+    <p class="hint">${E.error?esc("El catálogo de inglés no está disponible ("+E.error+"): la app sigue en español."):en?`En esta sesión se tradujeron ${E.traducidos} textos con un catálogo de ${E.catalogo} frases. Abajo, lo que se vio en pantalla en español y aún no está en el catálogo (sin contar lo que tú escribiste): pégalo en el Taller para completarlo.`:`La app está en español. Al cambiar a inglés (Sistema → Idioma), aquí se cuenta lo que aún no tiene traducción. Catálogo: ${E.catalogo} frases.`}</p>
+    ${en&&top.length?`<ul class="erl">${top.map(x=>`<li class="er"><b class="er-n num">×${x.n}</b><span class="er-m" data-sin-t>${esc(x.ej)}</span></li>`).join("")}</ul>`:""}
+    ${en&&E.faltan?`<div class="row"><button class="btn" type="button" data-idic>Copiar la lista para el Taller</button><span class="savestate" id="idi-st" aria-live="polite"></span></div>`:""}`}
+function idiomaPintar(el){if(!el)return;const h=idiHTML();if(el.__h!==h){el.innerHTML=h;el.__h=h}
+  if(!el.__idi){el.__idi=1;el.addEventListener("click",e=>{if(!e.target.closest("[data-idic]"))return;const E=idiomaEstado(),st=el.querySelector("#idi-st"),txt="TEXTOS SIN TRADUCIR · "+APP_V+" · "+E.faltan+"\n"+E.lista.map(x=>x.n+" · "+x.k+(x.ej!==x.k?" · ej.: "+x.ej:"")).join("\n");
+    try{navigator.clipboard.writeText(txt).then(()=>{if(st)st.textContent="Copiado"},()=>{if(st)st.textContent="No se pudo copiar"})}catch(x){if(st)st.textContent="No se pudo copiar"}})}}
+if(IDI.l==="en"&&document.body){document.documentElement.lang="en";idiArbol(document.body);idiObservar(true)}
 let rT;function soon(){clearTimeout(rT);rT=setTimeout(()=>H.render(),60)}
 KSN.nucleo = Object.freeze({ $, esc, pad, ds, parse, addDays, today, monday, DOW, MON, pretty, short, sleep, nowISO, reduced, isoWeek, slug, toast, toastUndo, S, ELOG, ERR_N, errMsg, logErr, BUS, PERF, perfMark, perfRender, perfFrame, perfSummary, diagFlush, KNOWN_N, diagMigrate, knownNote, knownApply, diagLoad, chains, save, PEND, putDoc, snapMap, del, pathArea, PZ, pieza, PIEZA, APP_V, soon, PESOS,
   hecho, derivar, hechosDe, narrar, eventos, eventosGuardar, eventosEstado, EV_MAX,
+  idioma, ponerIdioma, t, idiomaEstado, idiomaPintar, idiomaPrompt, traducir: el => { if (IDI.l === "en") idiArbol(el || document.body) },
   get manifiestos() { return Object.freeze(Object.assign({}, MANI)) },
   enlazar(o) { for (const k in o) if (typeof o[k] === "function" && k in H) H[k] = o[k] },
   usarDatos(x) { db = x || null }, datos: () => db, ganchos: () => Object.keys(H) });

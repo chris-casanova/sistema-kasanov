@@ -1,0 +1,87 @@
+/* Sistema KASANOV · capa pública (css/publico.css) · GH2a, v76
+   Estilos de la entrada, la barra, los diálogos y el recorrido de la versión pública. Usan las variables de la app
+   (--bg, --line, --accent, --muted y las fuentes) para verse como parte de ella. Solo los carga la versión pública. */
+html.pub-lock, html.pub-lock body { overflow: hidden; }
+
+#pub-bar { position: relative; z-index: 40; background: linear-gradient(90deg, rgba(255, 193, 90, .10), rgba(43, 54, 128, .35)); border-bottom: 1px solid var(--line, #2B3680); font: 500 12.5px/1.2 var(--f-body, system-ui, sans-serif); color: var(--muted, #A9B0E0); }
+.pub-bar-in { max-width: 1180px; margin: 0 auto; padding: 6px 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pub-bar-t { color: var(--accent, #FFC15A); font: 600 11px/1 var(--f-display, serif); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.pub-chip { border: 1px solid var(--line, #2B3680); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.pub-chip.on { border-color: #4ADE80; color: #BBF7D0; }
+.pub-sp { flex: 1; }
+#pub-bar button, #pub-bar a { background: none; border: 1px solid transparent; border-radius: 6px; color: #E6E9FF; font: inherit; padding: 4px 8px; cursor: pointer; text-decoration: none; }
+#pub-bar button:hover, #pub-bar a:hover { border-color: var(--line, #2B3680); }
+#pub-bar button:focus-visible, #pub-bar a:focus-visible { outline: 2px solid var(--accent, #FFC15A); outline-offset: 1px; }
+
+.pub-lang { display: inline-flex; border: 1px solid var(--line, #2B3680); border-radius: 8px; overflow: hidden; }
+.pub-lang button { background: none; border: 0; color: var(--muted, #A9B0E0); font: 600 13px/1 var(--f-body, sans-serif); padding: 8px 12px; cursor: pointer; }
+.pub-lang button[aria-pressed="true"] { background: var(--accent, #FFC15A); color: #1A1300; }
+#pub-bar .pub-lang button { border-radius: 0; padding: 4px 8px; font-size: 12px; }
+#pub-bar .pub-lang button[aria-pressed="true"] { background: var(--accent, #FFC15A); color: #1A1300; }
+
+/* entrada */
+#pub-ent { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: radial-gradient(120% 80% at 50% 0%, #1A2260 0%, var(--bg, #070A20) 60%); color: #E6E9FF; font-family: var(--f-body, system-ui, sans-serif); }
+.pub-ent-in { max-width: 1040px; margin: 0 auto; padding: 48px 24px 32px; }
+.pub-ent-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+#pub-ent h1 { margin: 0; font: 700 clamp(34px, 6vw, 56px)/1 var(--f-display, serif); letter-spacing: .12em; color: var(--accent, #FFC15A); text-shadow: 0 0 24px rgba(255, 193, 90, .35); }
+.pub-tag { margin: 10px 0 0; font: 600 13px/1.3 var(--f-display, serif); letter-spacing: .14em; text-transform: uppercase; color: #D9DEFF; }
+.pub-lead { max-width: 720px; margin: 22px 0 28px; color: var(--muted, #A9B0E0); font-size: 16px; line-height: 1.55; }
+.pub-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pub-card { position: relative; display: flex; flex-direction: column; gap: 10px; background: rgba(20, 27, 74, .78); border: 1px solid var(--line, #2B3680); border-radius: 12px; padding: 20px; min-width: 0; }
+.pub-card.pri { border-color: var(--accent, #FFC15A); box-shadow: 0 0 0 1px rgba(255, 193, 90, .25), 0 12px 40px rgba(0, 0, 0, .35); }
+.pub-card h2 { margin: 0; font: 700 18px/1.2 var(--f-display, serif); letter-spacing: .04em; color: #FFF; }
+.pub-card p { margin: 0; color: var(--muted, #A9B0E0); line-height: 1.5; font-size: 14px; }
+.pub-card > .pub-btn, .pub-card > .pub-row { margin-top: auto; }
+.pub-badge { position: absolute; top: -10px; right: 14px; background: var(--accent, #FFC15A); color: #1A1300; font: 700 11px/1 var(--f-body, sans-serif); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; }
+.pub-pulse { animation: pubPulse 1.2s ease 2; }
+@keyframes pubPulse { 50% { box-shadow: 0 0 0 4px rgba(255, 193, 90, .5); } }
+.pub-foot { margin: 28px 0 0; color: var(--muted, #A9B0E0); font-size: 13px; line-height: 1.5; }
+.pub-foot a { color: var(--accent, #FFC15A); }
+
+/* botones, formularios y mensajes */
+.pub-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pub-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line, #2B3680); background: #141B4A; color: #E6E9FF; font: 600 14px/1.2 var(--f-body, sans-serif); cursor: pointer; text-decoration: none; }
+.pub-btn:hover { border-color: #4A58B8; }
+.pub-btn.pri { background: var(--accent, #FFC15A); border-color: var(--accent, #FFC15A); color: #1A1300; }
+.pub-btn.ghost { background: none; }
+.pub-btn:disabled { opacity: .5; cursor: default; }
+.pub-btn:focus-visible, .pub-lang button:focus-visible, .pub-x:focus-visible { outline: 2px solid #FFF; outline-offset: 2px; }
+.pub-lbl { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #D9DEFF; }
+.pub-lbl input { min-height: 40px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #2B3680); background: #0B1033; color: #FFF; font: 14px/1.2 var(--f-mono, monospace); }
+.pub-warn { margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent, #FFC15A); background: rgba(255, 193, 90, .08); border-radius: 6px; font-size: 13px; line-height: 1.5; color: #E6E9FF; }
+.pub-msg { margin: 0; font-size: 13.5px; color: var(--muted, #A9B0E0); }
+.pub-msg.ok { color: #86EFAC; }
+.pub-msg.bad { color: #FCA5A5; }
+.pub-small { margin: 0; font-size: 12.5px; color: var(--muted, #A9B0E0); line-height: 1.5; }
+.pub-small code { font-family: var(--f-mono, monospace); color: #D9DEFF; }
+#pub-kf, .pub-next, #pub-bk, #pub-bk2 { display: flex; flex-direction: column; gap: 10px; }
+
+/* diálogo */
+#pub-dlg { position: fixed; inset: 0; z-index: 1001; background: rgba(3, 5, 18, .7); display: grid; place-items: center; padding: 16px; font-family: var(--f-body, sans-serif); color: #E6E9FF; }
+.pub-dlg-in { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #10164A; border: 1px solid var(--line, #2B3680); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.pub-dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line, #2B3680); }
+.pub-dlg-h h2 { margin: 0; font: 700 16px/1.2 var(--f-display, serif); letter-spacing: .04em; }
+.pub-dlg-b { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.pub-x { background: none; border: 0; color: var(--muted, #A9B0E0); font-size: 24px; line-height: 1; cursor: pointer; padding: 2px 8px; border-radius: 6px; }
+
+/* recorrido */
+#pub-tour { position: fixed; z-index: 1002; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(440px, calc(100vw - 24px)); background: #10164A; border: 1px solid var(--accent, #FFC15A); border-radius: 12px; padding: 14px 16px 16px; box-shadow: 0 16px 50px rgba(0, 0, 0, .55); color: #E6E9FF; font-family: var(--f-body, sans-serif); display: flex; flex-direction: column; gap: 10px; }
+#pub-tour h2 { margin: 0; font: 700 18px/1.2 var(--f-display, serif); letter-spacing: .04em; color: var(--accent, #FFC15A); }
+#pub-tour p { margin: 0; font-size: 14px; line-height: 1.5; color: #D9DEFF; }
+.pub-tour-h { display: flex; justify-content: space-between; align-items: center; }
+.pub-step { font: 600 11px/1 var(--f-mono, monospace); color: var(--muted, #A9B0E0); letter-spacing: .08em; text-transform: uppercase; }
+.pub-tour-nav { justify-content: space-between; }
+.pub-foco { outline: 3px solid var(--accent, #FFC15A) !important; outline-offset: 4px; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(3, 5, 18, .45), 0 0 30px rgba(255, 193, 90, .45) !important; position: relative; z-index: 30; transition: outline-color .2s; }
+
+@media (max-width: 820px) {
+  .pub-cards { grid-template-columns: 1fr; }
+  .pub-ent-in { padding: 28px 16px 24px; }
+  .pub-lead { font-size: 15px; margin: 16px 0 20px; }
+}
+@media (max-width: 520px) {
+  .pub-bar-t { display: none; }
+  .pub-bar-in { padding: 5px 8px; gap: 4px; }
+  #pub-bar button, #pub-bar a { padding: 4px 5px; }
+  #pub-tour { bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .pub-pulse { animation: none; } }

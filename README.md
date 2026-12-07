@@ -3,11 +3,13 @@
 **A personal command center run by a squad of AI agents.** One page, no server, no framework, no build step.
 Six agents, each one a mythological figure with its own room on a pixel-art map, help one person keep their habits, move their career forward, review what they learn, look after their money and make decisions based on their own data.
 
+### ▶ [Open the live demo](https://chris-casanova.github.io/sistema-kasanov/) · English or Spanish · no account, no cost
+
 ![Command center](docs/screenshots/command-center.png)
 
-> The interface is in Spanish (it was built for daily use by its author). This README, the changelog and the tests are in English.
+**Try it in one minute:** the live demo opens on a start screen with three paths: **try the demo** (invented data and a simulated Claude, plus a 1-minute guided tour), **use it with your data** (start empty or load a backup), or **enter with your own Anthropic API key** so the agents answer with the real Claude. Everything stays in your browser. You can also clone the repo and open `index.html`. Details in [Run it](#run-it).
 
-**Try it in one minute:** clone the repo and open `index.html` in Chrome, Edge or Firefox. It starts with invented demo data and a simulated Claude, so you can click through everything (including a full agent mission) without an API key. Details in [Run it](#run-it).
+The interface speaks **English and Spanish** (switch it in the top bar or in Settings). It was built in Spanish for its author's daily use; since v73 a translation layer renders it in English without touching the Spanish original.
 
 ---
 
@@ -28,13 +30,16 @@ Two rules shape everything: **local first** (most answers and checks run in the 
 
 ## Screenshots
 
-| Council mission: 5 dispatches + synthesis | Rumbo: main mission, steps, hours, chapter |
+| Start screen: three ways in | Guided tour: the council on a mission |
+|---|---|
+| ![Start screen](docs/screenshots/start-screen.png) | ![Tour](docs/screenshots/tour-council.png) |
+| **Council mission: 5 dispatches + synthesis** | **Heading (*Rumbo*): main mission, steps, hours, chapter** |
 |---|---|
 | ![Council](docs/screenshots/council.png) | ![Rumbo](docs/screenshots/rumbo.png) |
 | **Chronicle: narrated from the event log** | **Diagnostics: piece map read from the manifests** |
 | ![Chronicle](docs/screenshots/chronicle.png) | ![Piece map](docs/screenshots/piece-map.png) |
 
-Mobile (400 px): [Rumbo](docs/screenshots/mobile-rumbo.png) · [Chronicle](docs/screenshots/mobile-chronicle.png).
+Mobile (400 px): [start screen](docs/screenshots/mobile-start-screen.png) · [Rumbo](docs/screenshots/mobile-rumbo.png) · [Chronicle](docs/screenshots/mobile-chronicle.png).
 All screenshots come from the demo data in this repo and are regenerated with `npm run screenshots`.
 
 ## Architecture
@@ -45,6 +50,8 @@ flowchart TB
     A1["claude.ai artifact<br/>(db · sample · mcp · downloads)"]
     A2["js/runtime.js<br/>local platform: localStorage db,<br/>your API key or simulated Claude"]
   end
+  G["js/publico.js · public layer<br/>start screen · key settings · tour"]
+  G -.-> A2
   P["js/adaptadores.js<br/>the plugs: the ONLY file that calls the platform"]
   C["js/nucleo.js · the core<br/>single data writer · event bus · event log (CDC) · error log · piece loader"]
   subgraph Pieces["Pieces with a manifest"]
@@ -60,6 +67,8 @@ flowchart TB
 ```
 
 - **Plugs (`js/adaptadores.js`).** The app was born as a claude.ai artifact. Since v63 only this file touches the platform; data, AI, connectors, permissions, identity and downloads are thin wrappers with the same shape. Running elsewhere means rewriting this one file, and that is exactly what this repo does with `js/runtime.js`.
+- **Public layer (`js/publico.js`, v76).** The start screen, the API key settings, the data options and the guided tour sit *on top of* the app without changing it: they only talk to `js/runtime.js` and to the same hooks the smoke test uses. Inside claude.ai the file does nothing.
+- **Two languages (`js/idioma/en.js`, v73).** A gettext-style catalog (2,172 entries: the Spanish text is the key) and a translator in the core that subtitles the screen and adds one line to each Claude call. The Spanish original stays byte-identical, and nothing from the dictionary reaches the database.
 - **Core (`js/nucleo.js`).** It is the one place that writes data, so every save goes through the same path: it is logged, it is counted, and it can derive facts. Pieces receive what they need through hooks; the core never imports a piece.
 - **Pieces with a manifest.** Each piece declares in its own file what it owns, which collections it writes and through which function, what it emits, listens to and exports, its size budget, and (since v72) the facts it derives. The test suite reads the code to confirm the manifest is true, and *Diagnostics → Piece map* renders it. A piece that fails to load is replaced by a stub that says "not available"; the rest of the app keeps working.
 
@@ -101,8 +110,8 @@ Facts are **derived** by a pure rule declared in each piece's manifest, *after* 
 
 | Suite | Where | What it covers | Numbers |
 |---|---|---|---|
-| **Smoke test** | `tests/smoke.mjs` (this repo) | Boots the demo at 1280 px and 400 px: the local platform and demo data, 10 main views, 19 data APIs, a full council mission with the simulated Claude, the event log row (and that it has no text), the Chronicle, the backup contract, no overflow, no console errors | `npm test` prints the count (44 checks at v72) |
-| **Regression suite** | Private test bench (Playwright, synthetic data) | 16 test files from v58 to v72: contracts, parity of each refactor against the previous build, agents with a simulated Claude, layouts at 1280 and 400 px | 16 of 16 OK, 1,363 counted checks, 460 s, see [`docs/test-report-v72.json`](docs/test-report-v72.json) |
+| **Smoke test** | `tests/smoke.mjs` (this repo) | **Public layer:** start screen and its language switch, the three paths, the guided tour (6 stops), language in the top bar, the API key against a *simulated* Anthropic API (test, save, a council mission through the API, delete; the key never reaches the database), a backup downloaded from the app and loaded in a fresh browser, starting empty. **The app, in Spanish and English at 1280 px and 400 px:** 10 main views, 19 data APIs, a full council mission, the event log row (and that it has no text), the Chronicle, the backup contract, no overflow, no console errors | `npm test` prints the count (120 checks at v76) |
+| **Regression suite** | Private test bench (Playwright, synthetic data) | 18 test files from v58 to v76: contracts, parity of each refactor against the previous build, agents with a simulated Claude, the English layer, layouts at 1280 and 400 px | 18 of 18 OK, 1,493 counted checks, 542 s, see [`docs/test-report-v76.json`](docs/test-report-v76.json) |
 
 The regression suite stays private because it compares against earlier builds; its last report is included as is. Two habits that came from it: **a real bug becomes a test exactly as it happened**, and **every extraction from the monolith is proven with parity** (the refactored build must leave the database identical to the previous one).
 
@@ -115,37 +124,39 @@ The regression suite stays private because it compares against earlier builds; i
 - **Prove it:** the whole suite runs unchanged against the split build, plus a parity test against the previous version.
 - **Budgets:** each file has a size budget visible in Diagnostics; `index.html` must not grow and targets ~60 KB at the end of the phase.
 
-Progress so far: the plugs (v63), Lists (v63), the core (v69) and Rumbo (v70) are out, and the Chronicle (v72) was born as a piece.
+Progress so far: the plugs (v63), Lists (v63), the core (v69) and Rumbo (v70) are out, and the Chronicle (v72) was born as a piece. The English catalog (v73) lives in its own file, so the second language added almost nothing to `index.html`.
 
 ## Numbers
 
 Every figure here is computed from this repo by [`tools/stats.sh`](tools/stats.sh) (`npm run stats`):
 
-| | v72 |
+| | v76 |
 |---|---|
-| App files | 9 (1,330,937 bytes; `index.html` 1,126,030) |
-| Lines (HTML + JS + CSS) | 11,321 |
-| Local platform + demo data | 480 lines |
+| App files | 10 (1,506,880 bytes; `index.html` 1,127,720) |
+| Lines (HTML + JS + CSS) | 13,605 |
+| English catalog | 2,172 entries |
+| Public layer (platform, bilingual demo, start screen, tour) | 1,010 lines |
 | Pieces with a manifest | 3 (Lists, Rumbo, Chronicle) |
 | Files that call the platform | 1 (`js/adaptadores.js`) |
 | Collections in the backup | 28 |
-| Smoke test | 44 checks (`npm test`) |
-| Regression suite (report) | 16 files, 16 OK, 1,363 counted checks |
+| Smoke test | 120 checks (`npm test`) |
+| Regression suite (report) | 18 files, 18 OK, 1,493 counted checks |
 
 ## Run it
 
-**Just look:** open `index.html` in a browser. The first load seeds the local database with invented data around today's date (`js/demo.js`). Everything is stored in your browser's `localStorage`; nothing is sent anywhere.
+**Live:** open the [demo on GitHub Pages](https://chris-casanova.github.io/sistema-kasanov/) and pick a path on the start screen:
 
-**With real Claude (optional):** open the browser console on the app and run
+| Path | Data | Claude |
+|---|---|---|
+| **Try the demo** | Invented, around today's date, in your language (`js/demo.js`) | Simulated: no network, no cost |
+| **Use it with your data** | Start empty, or load a backup `.json` downloaded from the app (*Settings → Backup of your data*) | Simulated, unless you add a key |
+| **Enter with an API key** | Demo or yours | The real Claude, with your Anthropic key |
 
-```js
-KASANOV_RUNTIME.setSettings({ apiKey: "sk-ant-..." })   // stored only in this browser
-location.reload()
-```
+The top bar keeps those choices at hand: **Claude** (paste, test or delete your key), **Data** (load a backup, start empty, reload the demo in either language), **Tour** and **ES | EN**.
 
-The key goes straight from your browser to the Anthropic API. Use a key with a spending limit. To go back to the simulated Claude: `KASANOV_RUNTIME.setSettings({ apiKey: "" })`.
+**About your API key.** It is stored only in your browser (`localStorage`), never in the code, the repo or the backup, and it travels only from your browser to the Anthropic API. Every call is paid by the key's owner, so use a key with a spending limit: a full council mission makes about 8 calls. *Test connection* makes one tiny call with the fast model.
 
-**Start over with fresh demo data:** `KASANOV_RUNTIME.reset()` in the console.
+**Locally:** clone the repo and open `index.html` in Chrome, Edge or Firefox. It works the same as the live demo. From the browser console, `KASANOV_RUNTIME.reset()` reloads the demo and `KASANOV_RUNTIME.entrance()` brings back the start screen.
 
 **Run the tests:**
 
@@ -159,7 +170,7 @@ npm run stats            # the numbers in this README
 
 ## Privacy
 
-This repository contains no personal data. The demo data is invented; the owner's profile, location, finance and training data were replaced with neutral examples (see the changelog). Backups downloaded from the app contain your data: `*respaldo*.json` files are git-ignored.
+This repository contains no personal data. The demo data is invented; the owner's profile, location, finance and training data were replaced with neutral examples (see the changelog). The public version has no server: your data, your language and your API key live only in your browser. Backups downloaded from the app contain your data: `*respaldo*.json` and `kasanov-*.json` files are git-ignored.
 
 ## Roadmap
 
@@ -167,8 +178,10 @@ This repository contains no personal data. The demo data is invented; the owner'
 - Icon-based navigation over a live sky background.
 - First guardian on a general contract: local signals, capped warnings and on-demand analysis for the career agent, reading the event log.
 - Data warehouse: the backup loaded into DuckDB with a star schema for SQL analysis.
+- Accounts and cloud sync for the public version (free Postgres tier, magic-link sign-in, row-level security per user), tested with demo data.
+- Reading free text in English in the quick note, the journal and lists (today the local parsers understand Spanish).
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed from v42 to v72.
+See [CHANGELOG.md](CHANGELOG.md) for what changed from v42 to v76.
 
 ## License
 
