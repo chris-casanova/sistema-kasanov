@@ -15,5 +15,5 @@ echo "Collections in the backup:     $(grep -o 'const RESP_COLS=\[[^]]*\]' index
 echo "Files that call the platform:  $(grep -l 'window.claude.use' $APP | tr '\n' ' ')"
 echo "Smoke test checks:             run 'npm test' (last line prints the count)"
 if command -v node >/dev/null; then
-  node -e "const r=require('./docs/test-report-v76.json');const n=r.pruebas.reduce((a,p)=>a+(p.comprobaciones||0),0);console.log('Private suite (report):        '+r.pruebas.length+' test files, '+r.pruebas.filter(p=>p.estado==='OK').length+' OK, '+n+' counted checks, '+r.seg+' s, build '+r.huella)"
+  node -e "const r=require('./docs/test-report-v77.json');const n=r.pruebas.reduce((a,p)=>a+(p.comprobaciones||0),0);console.log('Private suite (report):        '+r.pruebas.length+' test files, '+r.pruebas.filter(p=>p.estado==='OK').length+' OK, '+n+' counted checks, '+r.seg+' s, build '+r.huella)"
 fi

@@ -19,7 +19,7 @@ const H = { mm: s => String(s ?? ""), view: () => "", render: () => {}, guardado
 let db = null;   /* la base de datos la pone el arranque con usarDatos() */
 /* PESOS: bytes de cada archivo publicado, que deja el Taller al publicar (respaldo de la tarjeta «Peso por archivo»
    cuando el visor no da el tamaño de cada archivo). La prueba humo69 comprueba que coincida con los archivos. */
-const PESOS = {"index.html":1127767,"js/adaptadores.js":3999,"js/nucleo.js":36413,"js/piezas/listas.js":58335,"css/listas.css":7659,"js/piezas/rumbo.js":85260,"css/rumbo.css":8210,"js/piezas/cronica.js":13948,"css/cronica.css":4266,"js/idioma/en.js":161201};
+const PESOS = {"index.html":1127767,"js/adaptadores.js":3999,"js/nucleo.js":36413,"js/piezas/listas.js":58335,"css/listas.css":7659,"js/piezas/rumbo.js":85260,"css/rumbo.css":8210,"js/piezas/cronica.js":13948,"css/cronica.css":4266,"js/idioma/en.js":166569};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -98,7 +98,7 @@ function putDoc(path,data){PEND[path]=(PEND[path]||0)+1;const i=path.indexOf("/"
 function snapMap(c,s){const o={};s.docs.forEach(d=>{o[d.id]=d.data()});for(const id in S[c])if(PEND[c+"/"+id]>0)o[id]=S[c][id];return o}
 function del(path){if(!db)return;chains[path]=(chains[path]||Promise.resolve()).then(()=>db.doc(path).delete()).catch(e=>{logErr(pathArea(path),"borrar "+path,e);toast("No se pudo borrar.")})}
 function pathArea(path){const c=String(path||"").split("/")[0];return c==="entreno"?"entreno":c==="agenda"?"agenda":c==="chats"||c==="dossiers"||c==="missions"?"agentes":"datos"}
-const APP_V="v76";
+const APP_V="v77";
 function toastUndo(msg,fn){const t=$("toast");t.textContent="";const s=document.createElement("span");s.textContent=H.mm(msg);const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="Deshacer";b.style.cssText="margin-left:12px;padding:4px 10px;min-height:0";b.onclick=()=>{t.hidden=true;fn()};t.append(s,b);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,9000)}
 const PZ={};
 function pieza(id,archivo,K,sust){const f=window.KSN&&window.KSN.piezas&&window.KSN.piezas[id];

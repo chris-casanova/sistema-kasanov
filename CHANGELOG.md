@@ -3,6 +3,12 @@
 All notable changes since **v42** (the first public version), grouped by area rather than listed version by version.
 Dates are 2026. Each item names the version where it landed.
 
+## [v77] · 2026-12-08 · the English demo, cleaner
+
+- **71 more catalog entries (2,172 → 2,243).** Everything the app's own sensor listed as still in Spanish while walking through the live English demo: the streak card, the Chronicle (days ago, untouched realms, weekdays, the records footnote), the Review steps and card schedule, *Runway* with no net burn, the suggested study block in the Agenda, today's capacity on the status board, the day log status and the proposals panel. Only the catalog changed: no line of logic, and the Spanish original is identical.
+- **Untouched realms are now translated inside their sentence** (a slot that used to copy names as-is now translates them: *Lists, System*).
+- **A new regression test (v77)** feeds the exact strings the sensor reported through the app's translator in both languages and checks the Chronicle in English. Private suite: 19 of 19 OK.
+
 ## [v76] · 2026-12-07 · live demo, start screen and English
 
 ### Public version (this repository)
@@ -16,7 +22,7 @@ Dates are 2026. Each item names the version where it landed.
 - New files of the public layer: `js/publico.js`, `css/publico.css` and `.nojekyll`. `js/runtime.js` gained the paths, backup loading and a per-call switch between simulated and real Claude; `js/demo.js` takes a language.
 
 ### English and Spanish (v73–v76)
-- **A translation layer, not a rewrite (v73).** A gettext-style catalog in `js/idioma/en.js` (2,172 entries: the Spanish text is the key) and a translator in the core that subtitles what is on screen, with slots for numbers, dates, user content and sub-phrases. The Spanish original stays byte-identical (parity test against the previous build) and nothing from the dictionary reaches the database.
+- **A translation layer, not a rewrite (v73).** A gettext-style catalog in `js/idioma/en.js` (2,243 entries at v77: the Spanish text is the key) and a translator in the core that subtitles what is on screen, with slots for numbers, dates, user content and sub-phrases. The Spanish original stays byte-identical (parity test against the previous build) and nothing from the dictionary reaches the database.
 - **The whole app in English (v73–v74):** frame, Nexus, profile, ranks, Heading, Lists, Chronicle, Finance, Agenda and Ritual, Training, Work, Claude usage, Diagnostics and shared dialogs.
 - **Claude answers in the chosen language (v75):** one line added at the single choke point of every call; agent personas, council phrases and local answers translated line by line.
 - **A sensor for what is missing.** *Diagnostics → Untranslated texts* lists what is still in Spanish, ready to copy into the next catalog update.

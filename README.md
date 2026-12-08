@@ -110,8 +110,8 @@ Facts are **derived** by a pure rule declared in each piece's manifest, *after* 
 
 | Suite | Where | What it covers | Numbers |
 |---|---|---|---|
-| **Smoke test** | `tests/smoke.mjs` (this repo) | **Public layer:** start screen and its language switch, the three paths, the guided tour (6 stops), language in the top bar, the API key against a *simulated* Anthropic API (test, save, a council mission through the API, delete; the key never reaches the database), a backup downloaded from the app and loaded in a fresh browser, starting empty. **The app, in Spanish and English at 1280 px and 400 px:** 10 main views, 19 data APIs, a full council mission, the event log row (and that it has no text), the Chronicle, the backup contract, no overflow, no console errors | `npm test` prints the count (121 checks at v76) |
-| **Regression suite** | Private test bench (Playwright, synthetic data) | 18 test files from v58 to v76: contracts, parity of each refactor against the previous build, agents with a simulated Claude, the English layer, layouts at 1280 and 400 px | 18 of 18 OK, 1,493 counted checks, 542 s, see [`docs/test-report-v76.json`](docs/test-report-v76.json) |
+| **Smoke test** | `tests/smoke.mjs` (this repo) | **Public layer:** start screen and its language switch, the three paths, the guided tour (6 stops), language in the top bar, the API key against a *simulated* Anthropic API (test, save, a council mission through the API, delete; the key never reaches the database), a backup downloaded from the app and loaded in a fresh browser, starting empty. **The app, in Spanish and English at 1280 px and 400 px:** 10 main views, 19 data APIs, a full council mission, the event log row (and that it has no text), the Chronicle, the backup contract, no overflow, no console errors | `npm test` prints the count (121 checks at v77) |
+| **Regression suite** | Private test bench (Playwright, synthetic data) | 19 test files from v58 to v77: contracts, parity of each refactor against the previous build, agents with a simulated Claude, the English layer, layouts at 1280 and 400 px | 19 of 19 OK, 1,506 counted checks, 552 s, see [`docs/test-report-v77.json`](docs/test-report-v77.json) |
 
 The regression suite stays private because it compares against earlier builds; its last report is included as is. Two habits that came from it: **a real bug becomes a test exactly as it happened**, and **every extraction from the monolith is proven with parity** (the refactored build must leave the database identical to the previous one).
 
@@ -130,17 +130,17 @@ Progress so far: the plugs (v63), Lists (v63), the core (v69) and Rumbo (v70) ar
 
 Every figure here is computed from this repo by [`tools/stats.sh`](tools/stats.sh) (`npm run stats`):
 
-| | v76 |
+| | v77 |
 |---|---|
-| App files | 10 (1,506,880 bytes; `index.html` 1,127,720) |
-| Lines (HTML + JS + CSS) | 13,605 |
-| English catalog | 2,172 entries |
-| Public layer (platform, bilingual demo, start screen, tour) | 1,010 lines |
+| App files | 10 (1,512,248 bytes; `index.html` 1,127,720) |
+| Lines (HTML + JS + CSS) | 13,676 |
+| English catalog | 2,243 entries |
+| Public layer (platform, bilingual demo, start screen, tour) | 1,024 lines |
 | Pieces with a manifest | 3 (Lists, Rumbo, Chronicle) |
 | Files that call the platform | 1 (`js/adaptadores.js`) |
 | Collections in the backup | 28 |
 | Smoke test | 121 checks (`npm test`) |
-| Regression suite (report) | 18 files, 18 OK, 1,493 counted checks |
+| Regression suite (report) | 19 files, 19 OK, 1,506 counted checks |
 
 ## Run it
 
@@ -181,7 +181,7 @@ This repository contains no personal data. The demo data is invented; the owner'
 - Accounts and cloud sync for the public version (free Postgres tier, magic-link sign-in, row-level security per user), tested with demo data.
 - Reading free text in English in the quick note, the journal and lists (today the local parsers understand Spanish).
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed from v42 to v76.
+See [CHANGELOG.md](CHANGELOG.md) for what changed from v42 to v77.
 
 ## License
 

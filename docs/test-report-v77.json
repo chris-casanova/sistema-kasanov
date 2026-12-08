@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-07T03:47:38.317Z",
- "version": "v76",
- "huella": "b699dd444c96",
+ "fecha": "2026-12-08T20:13:57.010Z",
+ "version": "v77",
+ "huella": "5959a23182b1",
  "archivos": [
   "index.html",
   "css/rumbo.css",
@@ -16,19 +16,19 @@
  ],
  "datos": "sintéticos",
  "veredicto": "OK",
- "seg": 542,
+ "seg": 552,
  "pruebas": [
   {
    "id": "humo",
    "que": "Base · P4 a P14 (v45 a v57): 13 vistas, Agenda con capas, 19 APIs, Nota rápida, bitácora, Listas, Dinero y Compromisos",
    "estado": "OK",
-   "seg": 268
+   "seg": 270
   },
   {
    "id": "humo58",
    "que": "v58 · avisos conocidos y contadores de la Nota rápida",
    "estado": "OK",
-   "seg": 57
+   "seg": 58
   },
   {
    "id": "humo16b",
@@ -60,35 +60,35 @@
    "id": "humo63",
    "que": "v63 · Adaptadores y Listas en su archivo: nada fuera de adaptadores.js toca la plataforma, enchufes que delegan tal cual, pieza faltante (abre y avisa), adaptador faltante (se detiene) y paridad del arranque contra la v62 (M2.1)",
    "estado": "OK",
-   "seg": 33,
+   "seg": 34,
    "comprobaciones": 30
   },
   {
    "id": "humo64",
    "que": "v64 · Listas inteligentes: lector de texto crudo (cantidades, unidades, tiras sin separadores), 8 zonas, lista vieja sin tocar la base, juntar repetidos, aprender y persistir, lo de siempre, vista previa, botón con Claude simulado y memoria en el Respaldo (P19)",
    "estado": "OK",
-   "seg": 52,
+   "seg": 53,
    "comprobaciones": 93
   },
   {
    "id": "humo65",
    "que": "v65 · Arreglos de Listas y Mapa de tienda: caso real del 13 nov sin prefijo, cantidades que no son fecha, paridad de fechas con la v64, unidades, tira, lo de siempre y el Mapa a 1280 y 400 px (P20)",
    "estado": "OK",
-   "seg": 21,
+   "seg": 22,
    "comprobaciones": 117
   },
   {
    "id": "humo66",
    "que": "v66 · Reacomodos que se descartan o se corrigen («Ya no está ahí») con Deshacer, y Movimientos con Deshacer y Quitar del registro por renglón (P23)",
    "estado": "OK",
-   "seg": 21,
+   "seg": 22,
    "comprobaciones": 78
   },
   {
    "id": "humo67",
    "que": "v67 · Cierre sin fricción: cierre automático de días pasados con actividad (marca auto, sin tocar vacíos, cerrados ni reabiertos), XP y racha iguales a la v64, un toque en Agenda, Nexo y registro con Deshacer y sin «Siguiente», y P15 sin pregunta en días cerrados solos (P21a)",
    "estado": "OK",
-   "seg": 33,
+   "seg": 32,
    "comprobaciones": 54
   },
   {
@@ -102,45 +102,52 @@
    "id": "humo69",
    "que": "v69 · Núcleo en su archivo: orden de carga, KSN.nucleo congelado con 5 ganchos y la base, sin duplicados en el index, Listas directo del núcleo, sin nucleo.js se detiene, pieza faltante, paridad con la v68 (referencias/v68/), tabla PESOS y tarjeta «Peso por archivo» (M2.2)",
    "estado": "OK",
-   "seg": 40,
+   "seg": 41,
    "comprobaciones": 39
   },
   {
    "id": "humo70",
    "que": "v70 · Rumbo en su archivo con manifiesto: orden de carga, index sin Rumbo, K corto, manifiestos válidos y congelados, PIEZA rechaza sin tumbar, lo declarado = el código (escrituras, eventos, exportaciones), Rumbo vivo, sin rumbo.js (no disponible, sin escribir rango), paridad con la v69 (referencias/v69/), pesos y Mapa de piezas a 1280 y 400 px (M3.1a) · desde v72 acepta piezas de más",
    "estado": "OK",
-   "seg": 43,
+   "seg": 45,
    "comprobaciones": 72
   },
   {
    "id": "humo71",
    "que": "v71 · Consejo completo y temporada nueva: toda misión convoca a los 5 (Claude simulado), mapas de Jano (Rumbo) y Atenea (estudio y habilidades), estado obligatorio, síntesis por terreno, agente que falla, Modo ahorro, sin rumbo.js; temporada automática (7 sí, 6 no), Deshacer, botón manual, cambio de agente y paridad con la v70 a 1280 y 400 px (P27)",
    "estado": "OK",
-   "seg": 71,
+   "seg": 73,
    "comprobaciones": 70
   },
   {
    "id": "humo72",
    "que": "v72 · Registro de eventos: la regla de hechos de Rumbo con tabla de casos, operaciones con Deshacer, revertir sin hecho, ninguna fila con texto, tope, contadores tuyos y solos, fallo y reintento, Respaldo, Crónica (con datos, vacía, no disponible y sin su archivo) a 1280 y 400 px y paridad con la v71 (M3.1b)",
    "estado": "OK",
-   "seg": 38,
+   "seg": 39,
    "comprobaciones": 110
   },
   {
    "id": "humo73",
    "que": "v73 · P28 · inglés y español: orden de carga y catálogo, paridad en español con la v72 (referencias/v72/), interruptor ES/EN y preferencia entre dispositivos, terrenos sin español en inglés, nada del diccionario en la base, vuelta a español, sin catálogo y sensor «Textos sin traducir»",
    "estado": "OK",
-   "seg": 85,
+   "seg": 90,
    "comprobaciones": 90
   },
   {
    "id": "humo76",
    "que": "v76 · P28e · ajustes del inglés: ejemplos grises de los textarea, encabezado (KASANOV arriba), ceremonia y galería de rangos con la frase de Odín, patrono del día, misión con descartes y revisiones, Runway, sensor de tramos {r} y paridad en español con la v75 (referencias/v75/)",
    "estado": "OK",
-   "seg": 79,
+   "seg": 83,
    "comprobaciones": 40
+  },
+  {
+   "id": "humo77",
+   "que": "v77 · P28f · textos que faltaban en inglés (solo catálogo): las frases que el sensor anotó en la demo pública, probadas tal cual en los dos idiomas (paridad en español), la Crónica en inglés (días, terrenos y pies) y el sensor sin ninguna de ellas",
+   "estado": "OK",
+   "seg": 9,
+   "comprobaciones": 13
   }
  ],
- "nota": "P28e · ajustes del inglés",
- "nota_publica": "Report of the private regression suite (Playwright, synthetic data) run on 2026-12-07 against the private v76 build (fingerprint 'huella'). The public build differs only in the strings listed in the CHANGELOG (personal data removed) and the public-version scripts (runtime, demo, start screen). Checks are counted only by the test files that print their number."
+ "nota": "P28f · textos que faltaban en inglés",
+ "nota_publica": "Report of the private regression suite (Playwright, synthetic data) run on 2026-12-08 against the private v77 build (fingerprint 'huella'). The public build differs only in the strings listed in the CHANGELOG (personal data removed) and the public-version scripts (runtime, demo, start screen). Checks are counted only by the test files that print their number."
 }
