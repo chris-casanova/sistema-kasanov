@@ -12,7 +12,7 @@ Dates are 2026. Each item names the version where it landed.
 - **Guided tour (~1 minute, both languages).** The Nexus, a council mission you can run on the spot, Heading (*Rumbo*), the Chronicle and Diagnostics with the piece map.
 - **Load a backup.** The backup file the app downloads (*Settings → Backup of your data*) can be checked, summarized and loaded in any browser: a way to move your data by hand between devices.
 - **Demo data in both languages.** User content is not translated by design, so the English demo ships its own English data (missions, habits, journal, cards, accounts).
-- **Smoke test: 44 → 120 checks.** It now covers the start screen, the tour, the language switch, the API key against a simulated Anthropic API, a backup round trip and starting empty, and runs the app checks in both languages at 1280 px and 400 px.
+- **Smoke test: 44 → 121 checks.** It now covers the start screen, the tour, the language switch, the API key against a simulated Anthropic API, a backup round trip and starting empty (with the council already installed), and runs the app checks in both languages at 1280 px and 400 px.
 - New files of the public layer: `js/publico.js`, `css/publico.css` and `.nojekyll`. `js/runtime.js` gained the paths, backup loading and a per-call switch between simulated and real Claude; `js/demo.js` takes a language.
 
 ### English and Spanish (v73–v76)

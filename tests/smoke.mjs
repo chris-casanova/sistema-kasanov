@@ -163,8 +163,10 @@ let backupFile = '';
   // A6. «Start empty»: the app boots with no data and no errors
   const { ctx, page, errors } = await open({ locale: 'es-MX', tag: '[A6]' });
   await afterReload(page, () => page.click('#pub-ent [data-e="empty"]'));
-  const r = await page.evaluate(() => ({ e: window.KASANOV_RUNTIME.getEntry(), n: window.KSN.nucleo.S.projects.length, ent: !!document.getElementById('pub-ent') }));
-  ok(r.e && r.e.datos === 'vacio' && r.n === 0 && !r.ent, '[A] «Empezar vacío» starts with no data');
+  const r = await page.evaluate(() => { const c = window.KSN.nucleo.S.config || {}; return { e: window.KASANOV_RUNTIME.getEntry(), n: window.KSN.nucleo.S.projects.length, ent: !!document.getElementById('pub-ent'),
+    d: (c.departments || []).map(x => x.id).sort().join(','), h: (c.habits || []).length, g: c.goal, idi: c.idioma }; });
+  ok(r.e && r.e.datos === 'vacio' && r.n === 0 && !r.ent && r.h === 0 && !r.g, '[A] «Empezar vacío» starts with no data (no missions, habits or goal)');
+  ok(r.d === 'aprendizaje,carrera,finanzas,habitos,sistema' && r.idi === 'es', `[A] …but with the council installed: 5 departments, in the chosen language (${r.d})`);
   await page.reload(); await page.waitForTimeout(2000);
   ok(await page.evaluate(() => window.KSN.nucleo.S.projects.length === 0 && !document.getElementById('pub-ent')), '[A] after reloading, it stays empty (the demo is not seeded again)');
   for (const v of ['nexo', 'rumbo', 'finanzas', 'agenda']) { await page.evaluate(v => window.__m31b.show(v), v); await page.waitForTimeout(250); }

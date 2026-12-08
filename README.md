@@ -110,7 +110,7 @@ Facts are **derived** by a pure rule declared in each piece's manifest, *after* 
 
 | Suite | Where | What it covers | Numbers |
 |---|---|---|---|
-| **Smoke test** | `tests/smoke.mjs` (this repo) | **Public layer:** start screen and its language switch, the three paths, the guided tour (6 stops), language in the top bar, the API key against a *simulated* Anthropic API (test, save, a council mission through the API, delete; the key never reaches the database), a backup downloaded from the app and loaded in a fresh browser, starting empty. **The app, in Spanish and English at 1280 px and 400 px:** 10 main views, 19 data APIs, a full council mission, the event log row (and that it has no text), the Chronicle, the backup contract, no overflow, no console errors | `npm test` prints the count (120 checks at v76) |
+| **Smoke test** | `tests/smoke.mjs` (this repo) | **Public layer:** start screen and its language switch, the three paths, the guided tour (6 stops), language in the top bar, the API key against a *simulated* Anthropic API (test, save, a council mission through the API, delete; the key never reaches the database), a backup downloaded from the app and loaded in a fresh browser, starting empty. **The app, in Spanish and English at 1280 px and 400 px:** 10 main views, 19 data APIs, a full council mission, the event log row (and that it has no text), the Chronicle, the backup contract, no overflow, no console errors | `npm test` prints the count (121 checks at v76) |
 | **Regression suite** | Private test bench (Playwright, synthetic data) | 18 test files from v58 to v76: contracts, parity of each refactor against the previous build, agents with a simulated Claude, the English layer, layouts at 1280 and 400 px | 18 of 18 OK, 1,493 counted checks, 542 s, see [`docs/test-report-v76.json`](docs/test-report-v76.json) |
 
 The regression suite stays private because it compares against earlier builds; its last report is included as is. Two habits that came from it: **a real bug becomes a test exactly as it happened**, and **every extraction from the monolith is proven with parity** (the refactored build must leave the database identical to the previous one).
@@ -139,7 +139,7 @@ Every figure here is computed from this repo by [`tools/stats.sh`](tools/stats.s
 | Pieces with a manifest | 3 (Lists, Rumbo, Chronicle) |
 | Files that call the platform | 1 (`js/adaptadores.js`) |
 | Collections in the backup | 28 |
-| Smoke test | 120 checks (`npm test`) |
+| Smoke test | 121 checks (`npm test`) |
 | Regression suite (report) | 18 files, 18 OK, 1,493 counted checks |
 
 ## Run it
@@ -149,7 +149,7 @@ Every figure here is computed from this repo by [`tools/stats.sh`](tools/stats.s
 | Path | Data | Claude |
 |---|---|---|
 | **Try the demo** | Invented, around today's date, in your language (`js/demo.js`) | Simulated: no network, no cost |
-| **Use it with your data** | Start empty, or load a backup `.json` downloaded from the app (*Settings → Backup of your data*) | Simulated, unless you add a key |
+| **Use it with your data** | Start empty (the council is installed, nothing else), or load a backup `.json` downloaded from the app (*Settings → Backup of your data*) | Simulated, unless you add a key |
 | **Enter with an API key** | Demo or yours | The real Claude, with your Anthropic key |
 
 The top bar keeps those choices at hand: **Claude** (paste, test or delete your key), **Data** (load a backup, start empty, reload the demo in either language), **Tour** and **ES | EN**.

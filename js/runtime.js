@@ -210,10 +210,24 @@
      Solo si la base está vacía y no elegiste «Empezar vacío». La primera visita (sin camino elegido) siembra la demo en el
      idioma de tu navegador para que detrás de la pantalla de entrada se vea la app viva. */
   function demoData(l) { return typeof window.KASANOV_DEMO === "function" ? window.KASANOV_DEMO(new Date(), l) : null; }
+  // «Empezar vacío» no deja la base en blanco del todo: sin config/main la app no tiene departamentos y en el mapa solo
+  // queda Odín. El arranque vacío trae el consejo instalado (los 5 departamentos con su misión, en tu idioma) y la
+  // configuración base de la demo, pero sin hábitos, metas ni ningún otro dato.
+  function starterConfig(l) {
+    const d = demoData(l), c = d && d["config/main"];
+    if (!c) return null;
+    const t = new Date(), loc = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    return Object.assign({}, c, { owner: "", context: "", goal: "", habits: [], bonus: [], start: loc, updated: t.toISOString() });
+  }
   function seed() {
-    if (Object.keys(mem).length) return false;
     const ent = getEntry();
-    if (ent && ent.datos === "vacio") return false;
+    if (ent && ent.datos === "vacio") {
+      if (mem["config/main"]) return false;
+      const c = starterConfig(ent.lang || lang());
+      if (c) { mem["config/main"] = c; writeStore(); }
+      return false;
+    }
+    if (Object.keys(mem).length) return false;
     const l = ent ? ent.lang || lang() : guessLang();
     if (!ent) setLang(l);
     const demo = demoData(l);
